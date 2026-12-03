@@ -8,6 +8,14 @@
       "regions": ["sin1"]
     }
   },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "pbexpelatnas.my.id" }],
+      "destination": "https://www.pbexpelatnas.my.id/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",

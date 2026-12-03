@@ -14,7 +14,7 @@ const { leaderboardQuerySchema } = require('../validators/leaderboard.validator'
 // GET /api/leaderboard/me — posisi member sendiri (wajib login)
 router.get('/me', requireAuth, controller.myPosition);
 
-// GET /api/leaderboard — klasemen publik (search, filter rank, paginasi)
+// GET /api/leaderboard — klasemen publik (search, sort points|wins, paginasi)
 router.get('/', publicCache(30, 120), validate(leaderboardQuerySchema, 'query'), controller.list);
 
 module.exports = router;

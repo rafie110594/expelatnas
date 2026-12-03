@@ -47,4 +47,13 @@ async function myHistory(req, res, next) {
   }
 }
 
-module.exports = { list, create, detail, correct, myHistory };
+async function resetAll(req, res, next) {
+  try {
+    const data = await matchService.resetAll(req.body, req.auth);
+    res.json({ success: true, message: 'Semua skor direset', data });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { list, create, detail, correct, myHistory, resetAll };

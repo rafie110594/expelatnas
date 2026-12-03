@@ -46,11 +46,15 @@
       </a>
       <nav class="hidden md:flex items-center gap-1 text-[12px] font-bold">
         <a href="member.html" class="px-3.5 py-2 rounded-full bg-orange-50 text-orange-700">Dashboard</a>
-        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Ranking</a>
+        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Klasmen</a>
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Ranking</a>
         <a href="events.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Event</a>
+        <a href="shop.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Shop</a>
       </nav>
       <div class="flex items-center gap-2">
-        <a href="leaderboard.html" class="md:hidden h-9 w-9 rounded-full bg-slate-100 grid place-items-center text-slate-600"><span class="material-symbols-outlined text-[19px]">leaderboard</span></a>
+        <a href="leaderboard.html" class="md:hidden h-9 w-9 rounded-full bg-slate-100 grid place-items-center text-slate-600" title="Klasmen" aria-label="Klasmen"><span class="material-symbols-outlined text-[19px]">leaderboard</span></a>
+        <a href="ranking.html" class="md:hidden h-9 w-9 rounded-full bg-slate-100 grid place-items-center text-slate-600" title="Ranking" aria-label="Ranking"><span class="material-symbols-outlined text-[19px]">military_tech</span></a>
+        <a href="shop.html" class="md:hidden h-9 w-9 rounded-full bg-slate-100 grid place-items-center text-slate-600" title="Shop" aria-label="Shop"><span class="material-symbols-outlined text-[19px]">storefront</span></a>
         <button type="button" id="btnLogout" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-[12px] font-bold text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-colors">
           <span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Keluar</span>
         </button>
@@ -63,7 +67,7 @@
       <div class="max-w-3xl mx-auto flex gap-1 p-1 rounded-2xl border border-blue-100 bg-white shadow-sm overflow-x-auto no-scrollbar">
         <a href="#overview" data-member-nav="overview" class="member-tab">Ringkasan</a>
         <a href="#stats" data-member-nav="stats" class="member-tab">Statistik</a>
-        <a href="#points" data-member-nav="points" class="member-tab">Poin</a>
+        <a href="#history" data-member-nav="history" class="member-tab">Riwayat</a>
         <a href="#profile" data-member-nav="profile" class="member-tab">Profil</a>
       </div>
     </nav>
@@ -127,14 +131,7 @@
       var esc = PBUI.escapeHtml;
       var current = null;
       var stats = null;
-
-      var RANK_STYLE = {
-        A: 'from-[#050f38] via-[#021c97] to-[#fc6703]',
-        'B+': 'from-[#0a1f6e] via-[#1231b8] to-[#fc6703]',
-        B: 'from-[#021c97] to-[#1f43c9]',
-        C: 'from-[#1f43c9] to-[#ff9a4d]',
-        D: 'from-slate-600 to-slate-400'
-      };
+      var matchHistory = null;
 
       function initials(name) {
         var parts = String(name || '?').trim().split(/\s+/);
@@ -154,14 +151,7 @@
         return d.toISOString().slice(0, 10);
       }
 
-      var MEMBER_PANELS = ['overview', 'stats', 'points', 'profile'];
-      var POINT_LABELS = {
-        INITIAL: 'Poin awal',
-        MATCH_WIN: 'Menang laga',
-        MATCH_LOSS: 'Kalah laga',
-        ADJUSTMENT: 'Penyesuaian admin',
-        REVERSAL: 'Koreksi hasil'
-      };
+      var MEMBER_PANELS = ['overview', 'stats', 'history', 'profile'];
 
       function activeMemberPanel() {
         var name = (window.location.hash || '').replace(/^#/, '');
@@ -180,7 +170,7 @@
           else link.removeAttribute('aria-current');
         });
         if (window.location.hash !== '#' + name) {
-          history.replaceState(null, '', '#' + name);
+          window.history.replaceState(null, '', '#' + name);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -203,28 +193,43 @@
           '<p class="font-display text-lg font-bold text-slate-900 mt-1">' + esc(value) + '</p></div>';
       }
 
-      function pointRow(tx) {
-        var delta = Number(tx.delta) || 0;
-        var sign = delta > 0 ? '+' : '';
-        var tone = delta > 0 ? 'text-emerald-700 bg-emerald-50 border-emerald-100'
-          : delta < 0 ? 'text-rose-600 bg-rose-50 border-rose-100'
-            : 'text-slate-600 bg-slate-50 border-slate-100';
-        var label = POINT_LABELS[tx.type] || tx.type || 'Transaksi';
-        return '<div class="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white p-3">' +
-          '<div class="min-w-0"><p class="text-[12px] font-bold text-slate-800 truncate">' + esc(label) + '</p>' +
-          '<p class="text-[10px] text-slate-400 mt-0.5">' + esc(tx.createdAt ? PBUI.fmtDate(tx.createdAt) : '-') + '</p></div>' +
-          '<div class="flex items-center gap-2 shrink-0">' +
-          '<span class="px-2 py-1 rounded-lg border text-[11px] font-extrabold ' + tone + '">' + sign + PBUI.fmtNum(delta) + ' Pts</span>' +
-          '<span class="text-[10px] font-semibold text-slate-400">' + PBUI.fmtNum(tx.pointsAfter) + '</span>' +
-          '</div></div>';
+      function historyRows(items) {
+        if (!items || !items.length) {
+          return '<p class="text-[12px] text-slate-400 text-center py-6">Belum ada riwayat pertandingan.</p>';
+        }
+        var groups = {};
+        var order = [];
+        items.forEach(function (h) {
+          var d = h.playedAt ? new Date(h.playedAt) : null;
+          var key = d && !isNaN(d)
+            ? d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            : 'Tanpa tanggal';
+          if (!groups[key]) { groups[key] = []; order.push(key); }
+          groups[key].push(h);
+        });
+        return order.map(function (key) {
+          var list = groups[key];
+          var rows = list.map(function (h) {
+            var won = !!h.isWin;
+            return '<div class="flex items-center justify-between gap-2 rounded-lg bg-slate-50/80 px-2.5 py-2">' +
+              '<div class="min-w-0"><p class="text-[11px] font-bold truncate">' + esc(h.title || 'Laga') + '</p>' +
+              '<p class="text-[10px] text-slate-400 truncate">vs ' + esc((h.opponents || []).join(', ') || '-') + (h.partners && h.partners.length ? ' &middot; partner ' + esc(h.partners.join(', ')) : '') + '</p></div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+              '<span class="font-display text-[12px] font-bold ' + (won ? 'text-emerald-700' : 'text-rose-600') + '">' + PBUI.fmtNum(h.myScore) + ' - ' + PBUI.fmtNum(h.opponentScore) + '</span>' +
+              '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold ' + (won ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600') + '">' + (won ? 'MENANG' : 'KALAH') + '</span>' +
+              '</div></div>';
+          }).join('');
+          return '<div class="rounded-xl border border-slate-100 bg-white p-3">' +
+            '<div class="flex items-center justify-between gap-2"><p class="text-[12px] font-bold text-slate-800">' + esc(key) + '</p>' +
+            '<span class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-extrabold">' + list.length + ' laga</span></div>' +
+            '<div class="mt-2 space-y-1.5">' + rows + '</div></div>';
+        }).join('');
       }
 
       function render(user) {
         current = user;
         var p = user.profile || {};
-        var rank = p.rank;
-        var rankName = rank ? rank.name : '-';
-        var gradient = RANK_STYLE[rankName] || 'from-slate-700 to-slate-500';
+        var gradient = 'from-[#021c97] to-[#1f43c9]';
         var photoSrc = p.photoUrl || defaultAvatar(user.gender);
         var photo = photoSrc
           ? '<img src="' + esc(photoSrc) + '" alt="" class="h-24 w-24 rounded-2xl object-cover border-4 border-white shadow-lg" />'
@@ -233,18 +238,11 @@
         var s = stats || {};
         var streak = s.currentStreak ? (s.currentStreak.type === 'win' ? s.currentStreak.count + ' menang beruntun' : s.currentStreak.count + ' kalah beruntun') : 'Belum ada';
         var form = formBadges(s.recentForm);
-        var pointsThisMonth = Number(s.pointsThisMonth) || 0;
 
-        var trend = (s.trend || []).map(function (t) { return Number(t.pointsAfter) || 0; });
-        var max = trend.length ? Math.max.apply(null, trend) : 0;
-        var min = trend.length ? Math.min.apply(null, trend) : 0;
-        var span = Math.max(1, max - min);
-        var bars = trend.map(function (v) {
-          var h = 18 + Math.round(((v - min) / span) * 52);
-          return '<div class="flex-1 min-w-[6px] rounded-t-md bg-white/70" style="height:' + h + 'px" title="' + v + ' pts"></div>';
-        }).join('');
-
-        var txRows = (s.trend || []).slice().reverse().map(pointRow).join('');
+        var historyHtml = matchHistory === null
+          ? '<p class="text-[12px] text-slate-400 text-center py-6">Memuat riwayat...</p>'
+          : historyRows(matchHistory);
+        var totalScore = Number(s.totalScore) || 0;
         var container = document.getElementById('memberContent');
         container.innerHTML =
           '<div data-member-panel="overview" class="space-y-4">' +
@@ -258,11 +256,10 @@
           '<div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-semibold">' +
           '<span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20">' + esc(p.memberNumber || '-') + '</span>' +
           '<span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20">' + esc(genderLabel(user.gender)) + '</span>' +
-          '<span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20">Rank ' + esc(rankName) + '</span>' +
           '</div></div>' +
-          '<div class="sm:text-right shrink-0"><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-100">Total poin</p>' +
-          '<p class="font-display text-4xl md:text-5xl font-bold leading-none mt-1">' + PBUI.fmtNum(p.currentPoints) + '</p>' +
-          '<a href="#stats" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-blue-700 text-[11px] font-bold hover:bg-blue-50 transition-colors"><span class="material-symbols-outlined text-[16px]">monitoring</span>Lihat statistik</a></div>' +
+          '<div class="sm:text-right shrink-0"><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-100">Total skor ranking</p>' +
+          '<p class="font-display text-4xl md:text-5xl font-bold leading-none mt-1">' + PBUI.fmtNum(totalScore) + '</p>' +
+          '<a href="ranking.html" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-blue-700 text-[11px] font-bold hover:bg-blue-50 transition-colors"><span class="material-symbols-outlined text-[16px]">military_tech</span>Lihat ranking</a></div>' +
           '</div></section>' +
 
           '<section class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
@@ -272,56 +269,42 @@
           card('Win rate', (s.winRate != null ? s.winRate : 0) + '%', 'percent', 'text-indigo-700 bg-indigo-50') +
           '</section>' +
 
-          '<section class="grid sm:grid-cols-2 gap-3">' +
-          '<div class="rounded-2xl border border-blue-100 bg-white p-4"><p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Rank saat ini</p><p class="font-display text-2xl font-bold mt-1">Rank ' + esc(rankName) + '</p><p class="text-[11px] text-slate-500 mt-1">' + PBUI.fmtNum(p.currentPoints) + ' poin total</p></div>' +
-          '<div class="rounded-2xl border border-blue-100 bg-white p-4"><p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Bulan ini</p><p class="font-display text-2xl font-bold mt-1 ' + (pointsThisMonth >= 0 ? 'text-emerald-600' : 'text-rose-600') + '">' + (pointsThisMonth >= 0 ? '+' : '') + PBUI.fmtNum(pointsThisMonth) + ' poin</p><p class="text-[11px] text-slate-500 mt-1">Perubahan poin bulan berjalan</p></div>' +
-          '</section>' +
-
           '<section class="rounded-2xl border border-blue-100 bg-white p-4 flex flex-col sm:flex-row items-center justify-between gap-3">' +
-          '<div><p class="text-[12px] font-bold">Mau lihat posisi klub secara lengkap?</p><p class="text-[11px] text-slate-500 mt-0.5">Bandingkan poin dan statistikmu dengan anggota lain.</p></div>' +
-          '<a href="leaderboard.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl pb-btn text-[11px] font-bold"><span class="material-symbols-outlined text-[17px]">leaderboard</span>Buka ranking</a>' +
+          '<div><p class="text-[12px] font-bold">Mau lihat posisi klub secara lengkap?</p><p class="text-[11px] text-slate-500 mt-0.5">Klasmen dari kemenangan, ranking dari total skor.</p></div>' +
+          '<div class="flex gap-2"><a href="leaderboard.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold hover:bg-slate-200 transition-colors"><span class="material-symbols-outlined text-[17px]">leaderboard</span>Klasmen</a>' +
+          '<a href="ranking.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl pb-btn text-[11px] font-bold"><span class="material-symbols-outlined text-[17px]">military_tech</span>Ranking</a></div>' +
           '</section>' +
           '</div>' +
 
           '<div data-member-panel="stats" class="hidden space-y-4">' +
           '<section class="rounded-2xl border border-blue-100 bg-white p-4 md:p-5">' +
-          '<div class="flex items-center justify-between gap-3"><div><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Performa</p><h2 class="font-display text-lg font-bold mt-0.5">Tren poin terakhir</h2></div>' +
-          '<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold">' + (pointsThisMonth >= 0 ? '+' : '') + PBUI.fmtNum(pointsThisMonth) + ' bulan ini</span></div>' +
-          '<div class="mt-5 flex items-end gap-1.5 h-28 rounded-xl bg-gradient-to-b from-blue-700 via-blue-500 to-orange-500 p-3">' + (bars || '<p class="m-auto text-[11px] text-blue-100">Belum ada riwayat poin</p>') + '</div>' +
+          '<div class="flex items-center justify-between gap-3"><div><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Performa</p><h2 class="font-display text-lg font-bold mt-0.5">Form &amp; streak</h2></div></div>' +
           '<div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><div><p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Streak</p><p class="text-[12px] font-bold mt-0.5">' + esc(streak) + '</p></div>' +
           '<div class="sm:text-right"><p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">10 laga terakhir</p><div class="mt-1 flex gap-1 sm:justify-end">' + form + '</div></div></div>' +
           '</section>' +
 
           '<section class="rounded-2xl border border-blue-100 bg-white p-4 md:p-5">' +
           '<p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Rincian</p><h2 class="font-display text-lg font-bold mt-0.5">Statistik pertandingan</h2>' +
-          '<div class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-2.5">' +
+          '<div class="mt-4 grid grid-cols-2 lg:grid-cols-5 gap-2.5">' +
           detailCard('Total laga', PBUI.fmtNum(s.totalMatches)) +
           detailCard('Menang', PBUI.fmtNum(s.wins)) +
           detailCard('Kalah', PBUI.fmtNum(s.losses)) +
           detailCard('Win rate', (s.winRate != null ? s.winRate : 0) + '%') +
-          detailCard('Poin menang', '+' + PBUI.fmtNum(s.pointsFromWins || 0)) +
-          detailCard('Poin kalah', PBUI.fmtNum(s.pointsFromLosses || 0)) +
-          detailCard('Poin bulan ini', (pointsThisMonth >= 0 ? '+' : '') + PBUI.fmtNum(pointsThisMonth)) +
-          detailCard('Rank', rankName) +
+          detailCard('Total skor ranking', PBUI.fmtNum(s.totalScore)) +
           '</div></section>' +
           '</div>' +
 
-          '<div data-member-panel="points" class="hidden space-y-4">' +
-          '<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br ' + gradient + ' p-5 md:p-6 text-white shadow-xl shadow-blue-900/15">' +
-          '<div class="absolute -right-8 -bottom-8 h-40 w-40 rounded-full bg-white/10 blur-2xl"></div>' +
-          '<div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">' +
-          '<div><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-100">Saldo poin</p><p class="font-display text-4xl md:text-5xl font-bold leading-none mt-1">' + PBUI.fmtNum(p.currentPoints) + '</p><p class="text-[11px] text-blue-100 mt-2">Rank ' + esc(rankName) + ' &middot; ' + (pointsThisMonth >= 0 ? '+' : '') + PBUI.fmtNum(pointsThisMonth) + ' poin bulan ini</p></div>' +
-          '<a href="#stats" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-bold hover:bg-white/25 transition-colors"><span class="material-symbols-outlined text-[16px]">monitoring</span>Lihat tren</a>' +
-          '</div></section>' +
+          '<div data-member-panel="history" class="hidden space-y-4">' +
           '<section class="rounded-2xl border border-blue-100 bg-white p-4 md:p-5">' +
-          '<div class="flex items-center justify-between pb-3 border-b border-slate-100"><div><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Riwayat</p><h2 class="font-display text-lg font-bold mt-0.5">12 transaksi terakhir</h2></div><span class="text-[10px] font-bold text-slate-400">Pts</span></div>' +
-          '<div class="mt-3 space-y-2">' + (txRows || '<p class="text-[12px] text-slate-400 text-center py-6">Belum ada transaksi poin.</p>') + '</div>' +
+          '<div class="flex items-center justify-between gap-2"><div><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Riwayat main</p><h2 class="font-display text-lg font-bold mt-0.5">Pertandingan per tanggal</h2></div>' +
+          '<a href="ranking.html" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-bold hover:bg-blue-100 transition-colors"><span class="material-symbols-outlined text-[15px]">military_tech</span>Ranking</a></div>' +
+          '<div class="mt-3 space-y-2.5">' + historyHtml + '</div>' +
           '</section>' +
           '</div>' +
 
           '<div data-member-panel="profile" class="hidden space-y-4">' +
           '<section class="rounded-2xl border border-blue-100 bg-white p-4 md:p-5 flex flex-col sm:flex-row sm:items-center gap-4">' + photo +
-          '<div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Profil anggota</p><h2 class="font-display text-xl font-bold mt-0.5 truncate">' + esc(displayName(user)) + '</h2><p class="text-[11px] text-slate-500 mt-1">' + esc(p.memberNumber || '-') + ' &middot; Rank ' + esc(rankName) + '</p></div>' +
+          '<div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Profil anggota</p><h2 class="font-display text-xl font-bold mt-0.5 truncate">' + esc(displayName(user)) + '</h2><p class="text-[11px] text-slate-500 mt-1">' + esc(p.memberNumber || '-') + '</p></div>' +
           '<button type="button" id="btnEdit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl pb-btn text-[11px] font-bold"><span class="material-symbols-outlined text-[16px]">edit</span>Edit profil</button>' +
           '</section>' +
           '<section class="rounded-2xl border border-blue-100 bg-white p-4 md:p-5">' +
@@ -334,7 +317,6 @@
           info('Telepon', p.phone || '-') +
           info('Tanggal lahir', user.birthDate ? PBUI.fmtDate(user.birthDate) : '-') +
           info('Bergabung', p.dateJoined ? PBUI.fmtDate(p.dateJoined) : '-') +
-          info('Poin saat ini', PBUI.fmtNum(p.currentPoints)) +
           '</dl></section>' +
           '<section class="rounded-2xl border border-blue-100 bg-blue-50/60 p-4 flex flex-col sm:flex-row items-center justify-between gap-3"><div><p class="text-[12px] font-bold text-blue-900">Foto profil</p><p class="text-[11px] text-blue-700 mt-0.5">Format JPG, PNG, WEBP, atau GIF. Maksimal 3 MB.</p></div><button type="button" id="btnEditPhoto" class="px-4 py-2.5 rounded-xl bg-white border border-blue-200 text-blue-700 text-[11px] font-bold hover:bg-blue-50 transition-colors">Ubah foto</button></section>' +
           '</div>';
@@ -389,6 +371,17 @@
           if (current) render(current);
         }).catch(function (e) {
           PBUI.toast(e && e.message ? e.message : 'Gagal memuat statistik', 'error');
+        });
+      }
+
+      function loadHistory() {
+        return api.get('/matches/me?limit=50').then(function (data) {
+          matchHistory = (data && data.items) || [];
+          if (current) render(current);
+        }).catch(function (e) {
+          matchHistory = [];
+          if (current) render(current);
+          PBUI.toast(e && e.message ? e.message : 'Gagal memuat riwayat main', 'error');
         });
       }
 
@@ -453,12 +446,19 @@
           window.location.replace('admin.html');
           return;
         }
-        render(u);
-        loadStats();
+        try {
+          render(u);
+          loadStats();
+          loadHistory();
+        } catch (err) {
+          console.error('Gagal merender dashboard member:', err);
+          PBUI.toast('Terjadi kesalahan saat memuat dashboard. Coba muat ulang halaman.', 'error');
+        }
       }).catch(function () {
         window.location.replace('member-login.html');
       });
     })();
   </script>
+  <script src="assets/whatsapp-fab.js"></script>
 </body>
 </html>

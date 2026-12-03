@@ -27,7 +27,6 @@ const listQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(12),
   search: z.string().trim().max(100).optional(),
-  rank: z.enum(['D', 'C', 'B', 'B+', 'A', 'NONE']).optional(),
   status: z.enum(['ACTIVE', 'INACTIVE']).optional(),
 });
 
@@ -39,7 +38,6 @@ const createMemberSchema = z.object({
     .string()
     .min(8, 'Kata sandi minimal 8 karakter')
     .max(72, 'Kata sandi maksimal 72 karakter'),
-  initialPoints: z.coerce.number().int().min(0).max(100000).default(0),
   ...accountFields,
 });
 
@@ -50,14 +48,7 @@ const updateMemberSchema = z.object({
   ...accountFieldsNullable,
 });
 
-const adjustPointsSchema = z
-  .object({
-    delta: z.coerce.number().int().min(-100000).max(100000),
-    reason: z.string().trim().min(3, 'Alasan wajib diisi').max(500),
-  })
-  .refine((d) => d.delta !== 0, { message: 'delta tidak boleh 0' });
-
-// Member mengedit profil sendiri (tanpa poin/status/nomor anggota)
+// Member mengedit profil sendiri (tanpa status/nomor anggota)
 const myProfileSchema = z.object({
   fullName: z.string().trim().min(2).max(120).optional(),
   ...accountFieldsNullable,
@@ -67,6 +58,5 @@ module.exports = {
   listQuerySchema,
   createMemberSchema,
   updateMemberSchema,
-  adjustPointsSchema,
   myProfileSchema,
 };

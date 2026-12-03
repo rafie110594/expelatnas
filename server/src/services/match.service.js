@@ -1,19 +1,18 @@
 // ============================================================
 // Service pertandingan — pencatatan skor, koreksi, riwayat
 //
-// Poin diterapkan DALAM transaksi yang sama dengan pembuatan match.
-// Koreksi: transaksi lama → REVERSAL (dibatalkan), lalu hasil baru
-// ditulis ulang. Skor asli disimpan di originalTeamAScore/BScore,
-// riwayat koreksi lengkap ada di AuditLog + ledger poin.
+// Klasmen dihitung dari skor (menang/kalah), Ranking dari akumulasi
+// skor tim tiap laga. Koreksi hanya mengubah skor; skor asli
+// disimpan di originalTeamAScore/BScore dan riwayatnya di AuditLog.
 // ============================================================
 const prisma = require('../config/prisma');
 const ApiError = require('../utils/ApiError');
 const { writeAudit } = require('../utils/audit');
-const pointsService = require('./points.service');
+const { winnerSideOf } = require('../utils/matchRecord');
 
 /** Bentuk ringkas match untuk response list/detail */
 function toMatchItem(m) {
-  const winnerSide = pointsService.winnerSideOf(m);
+  const winnerSide = winnerSideOf(m);
   const side = (s) =>
     m.participants
       .filter((p) => p.team === s)
@@ -24,9 +23,6 @@ function toMatchItem(m) {
         alias: p.member?.alias || null,
         memberNumber: p.member?.profile?.memberNumber || null,
       }));
-
-  const txs = m.pointTransactions || [];
-  const pointsApplied = txs.some((t) => !t.isReversed && !t.reversesId);
 
   return {
     id: m.id,
@@ -40,7 +36,6 @@ function toMatchItem(m) {
     originalTeamBScore: m.originalTeamBScore,
     correctionReason: m.correctionReason,
     isCorrected: m.originalTeamAScore != null,
-    pointsApplied,
     scheduledAt: m.scheduledAt,
     completedAt: m.completedAt,
     createdAt: m.createdAt,
@@ -82,8 +77,7 @@ async function create(input, actor) {
     throw ApiError.badRequest('Semua peserta harus terdaftar sebagai anggota aktif');
   }
 
-  const winnerSide =
-    input.teamAScore > input.teamBScore ? 'A' : 'B';
+  const winnerSide = winnerSideOf(input);
 
   const created = await prisma.$transaction(
     async (tx) => {
@@ -101,32 +95,18 @@ async function create(input, actor) {
       });
 
       // Buat peserta
-      const participants = [];
       let posA = 0;
       let posB = 0;
       for (const memberId of input.teamA) {
-        participants.push(
-          await tx.matchParticipant.create({
-            data: { matchId: match.id, memberId, team: 'A', position: posA++ },
-          })
-        );
+        await tx.matchParticipant.create({
+          data: { matchId: match.id, memberId, team: 'A', position: posA++ },
+        });
       }
       for (const memberId of input.teamB) {
-        participants.push(
-          await tx.matchParticipant.create({
-            data: { matchId: match.id, memberId, team: 'B', position: posB++ },
-          })
-        );
+        await tx.matchParticipant.create({
+          data: { matchId: match.id, memberId, team: 'B', position: posB++ },
+        });
       }
-
-      // Terapkan poin atomik (winner +win, loser +loss)
-      await pointsService.applyMatchResult(tx, {
-        matchId: match.id,
-        participants,
-        teamAScore: input.teamAScore,
-        teamBScore: input.teamBScore,
-        createdBy: actor.id,
-      });
 
       await writeAudit(tx, {
         adminId: actor.id,
@@ -139,7 +119,7 @@ async function create(input, actor) {
           teamBScore: match.teamBScore,
           winnerSide,
         },
-        note: 'Pertandingan dicatat, poin diterapkan',
+        note: 'Pertandingan dicatat',
       });
 
       return match;
@@ -186,31 +166,11 @@ async function list(query) {
 async function detail(matchId) {
   const m = await prisma.match.findUnique({
     where: { id: matchId },
-    include: {
-      ...MATCH_INCLUDE,
-      pointTransactions: {
-        orderBy: { createdAt: 'asc' },
-        include: { member: { select: { fullName: true } } },
-      },
-    },
+    include: MATCH_INCLUDE,
   });
   if (!m) throw ApiError.notFound('Pertandingan tidak ditemukan');
 
-  return {
-    ...toMatchItem(m),
-    transactions: m.pointTransactions.map((t) => ({
-      id: t.id,
-      member: t.member?.fullName,
-      type: t.type,
-      pointsBefore: t.pointsBefore,
-      delta: t.delta,
-      pointsAfter: t.pointsAfter,
-      reason: t.reason,
-      isReversed: t.isReversed,
-      reversesId: t.reversesId,
-      createdAt: t.createdAt,
-    })),
-  };
+  return toMatchItem(m);
 }
 
 // ---------- Koreksi skor (admin) ----------
@@ -224,19 +184,10 @@ async function correct(matchId, input, actor) {
         SELECT id FROM "Match" WHERE id = ${matchId} FOR UPDATE`;
       if (!locked.length) throw ApiError.notFound('Pertandingan tidak ditemukan');
 
-      const match = await tx.match.findUnique({
-        where: { id: matchId },
-        include: { participants: true },
-      });
+      const match = await tx.match.findUnique({ where: { id: matchId } });
       if (!match) throw ApiError.notFound('Pertandingan tidak ditemukan');
       if (match.status !== 'COMPLETED') {
         throw ApiError.badRequest('Hanya pertandingan selesai yang dapat dikoreksi');
-      }
-
-      // 2. Guard anti pemrosesan ganda: transaksi aktif harus ada
-      const activeTxs = await pointsService.getActiveMatchTxs(tx, matchId);
-      if (!activeTxs.length) {
-        throw ApiError.badRequest('Poin pertandingan ini belum pernah diproses');
       }
 
       const beforeScores = {
@@ -244,29 +195,12 @@ async function correct(matchId, input, actor) {
         teamBScore: match.teamBScore,
       };
       const preserveOriginal = match.originalTeamAScore == null;
-      const reason = `Koreksi skor: ${input.reason}`;
-
-      // 3. Balikkan SEMUA transaksi aktif (urut memberId ascending)
-      const sorted = [...activeTxs].sort((a, b) =>
-        a.memberId.localeCompare(b.memberId)
-      );
-      for (const original of sorted) {
-        await pointsService.reverseTx(tx, original, {
-          reason,
-          createdBy: actor.id,
-        });
-      }
-
-      // 4. Terapkan hasil BARU (urut memberId ascending, konsisten)
-      const { winnerSide } = await pointsService.applyMatchResult(tx, {
-        matchId,
-        participants: match.participants,
+      const winnerSide = winnerSideOf({
         teamAScore: input.teamAScore,
         teamBScore: input.teamBScore,
-        createdBy: actor.id,
       });
 
-      // 5. Simpan skor baru + pertahankan skor asli (koreksi pertama)
+      // 2. Simpan skor baru + pertahankan skor asli (koreksi pertama)
       await tx.match.update({
         where: { id: matchId },
         data: {
@@ -280,7 +214,7 @@ async function correct(matchId, input, actor) {
         },
       });
 
-      // 6. Audit — riwayat koreksi tersimpan permanen
+      // 3. Audit — riwayat koreksi tersimpan permanen
       await writeAudit(tx, {
         adminId: actor.id,
         action: 'MATCH_CORRECT',
@@ -299,6 +233,47 @@ async function correct(matchId, input, actor) {
   );
 
   return detail(matchId);
+}
+
+// ---------- Reset semua skor (admin) ----------
+
+async function resetAll(input, actor) {
+  return prisma.$transaction(
+    async (tx) => {
+      const [matches, participants, completedMatches, range] = await Promise.all([
+        tx.match.count(),
+        tx.matchParticipant.count(),
+        tx.match.count({ where: { status: 'COMPLETED' } }),
+        tx.match.aggregate({
+          _min: { createdAt: true },
+          _max: { createdAt: true },
+        }),
+      ]);
+
+      const deleted = await tx.match.deleteMany({});
+
+      await writeAudit(tx, {
+        adminId: actor.id,
+        action: 'MATCH_RESET_ALL',
+        entity: 'Match',
+        before: {
+          matches,
+          participants,
+          completedMatches,
+          firstMatchAt: range._min.createdAt,
+          lastMatchAt: range._max.createdAt,
+        },
+        after: { matches: 0 },
+        note: input.reason || 'Reset semua skor',
+      });
+
+      return {
+        deletedMatches: deleted.count,
+        deletedParticipants: participants,
+      };
+    },
+    { timeout: 30000, maxWait: 5000 }
+  );
 }
 
 // ---------- Riwayat pertandingan member ----------
@@ -328,13 +303,16 @@ async function myHistory(memberId, query) {
 
   const items = parts.map((p) => {
     const m = p.match;
-    const winnerSide = pointsService.winnerSideOf(m);
+    const winnerSide = winnerSideOf(m);
     const partners = m.participants
       .filter((x) => x.team === p.team && x.memberId !== memberId)
       .map((x) => x.member.alias || x.member.fullName);
     const opponents = m.participants
       .filter((x) => x.team !== p.team)
       .map((x) => x.member.alias || x.member.fullName);
+
+    const myScore = p.team === 'A' ? m.teamAScore : m.teamBScore;
+    const opponentScore = p.team === 'A' ? m.teamBScore : m.teamAScore;
 
     return {
       matchId: m.id,
@@ -343,6 +321,8 @@ async function myHistory(memberId, query) {
       status: m.status,
       teamAScore: m.teamAScore,
       teamBScore: m.teamBScore,
+      myScore: myScore == null ? 0 : myScore,
+      opponentScore: opponentScore == null ? 0 : opponentScore,
       winnerSide,
       myTeam: p.team,
       isWin: winnerSide === p.team,
@@ -364,4 +344,4 @@ async function myHistory(memberId, query) {
   };
 }
 
-module.exports = { create, list, detail, correct, myHistory, toMatchItem };
+module.exports = { create, list, detail, correct, myHistory, resetAll, toMatchItem };

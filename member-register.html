@@ -51,13 +51,13 @@
       <p class="mt-3 text-[12px] leading-relaxed text-blue-100">Lengkapi data akunmu. Setelah terdaftar, pengurus akan mencatat pertandingan resmi pertamamu.</p>
       <div class="mt-7 space-y-3">
         <div class="flex items-start gap-3 rounded-2xl bg-white/10 border border-white/15 p-3.5"><span class="h-9 w-9 rounded-xl bg-white/15 grid place-items-center shrink-0"><span class="material-symbols-outlined text-[19px]">person_add</span></span><div><p class="text-[12px] font-bold">Akun anggota resmi</p><p class="text-[11px] text-blue-100 mt-0.5">Nomor anggota dibuat otomatis.</p></div></div>
-        <div class="flex items-start gap-3 rounded-2xl bg-white/10 border border-white/15 p-3.5"><span class="h-9 w-9 rounded-xl bg-white/15 grid place-items-center shrink-0"><span class="material-symbols-outlined text-[19px]">military_tech</span></span><div><p class="text-[12px] font-bold">Ranking dari performa</p><p class="text-[11px] text-blue-100 mt-0.5">Poin dihitung dari hasil pertandingan.</p></div></div>
+        <div class="flex items-start gap-3 rounded-2xl bg-white/10 border border-white/15 p-3.5"><span class="h-9 w-9 rounded-xl bg-white/15 grid place-items-center shrink-0"><span class="material-symbols-outlined text-[19px]">military_tech</span></span><div><p class="text-[12px] font-bold">Klasemen dari performa</p><p class="text-[11px] text-blue-100 mt-0.5">Kemenangan dan rekor dihitung dari hasil pertandingan.</p></div></div>
         <div class="flex items-start gap-3 rounded-2xl bg-white/10 border border-white/15 p-3.5"><span class="h-9 w-9 rounded-xl bg-white/15 grid place-items-center shrink-0"><span class="material-symbols-outlined text-[19px]">calendar_month</span></span><div><p class="text-[12px] font-bold">Agenda &amp; latihan</p><p class="text-[11px] text-blue-100 mt-0.5">Ikuti kegiatan resmi klub.</p></div></div>
       </div>
       <div class="mt-7 flex flex-wrap gap-2 text-[10px] font-bold">
-        <span class="px-2.5 py-1 rounded-lg bg-emerald-400/15 border border-emerald-300/30 text-emerald-100">Menang +3</span>
-        <span class="px-2.5 py-1 rounded-lg bg-rose-400/15 border border-rose-300/30 text-rose-100">Kalah -2</span>
-        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20">Tier D - A</span>
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-400/15 border border-emerald-300/30 text-emerald-100">Klasmen menang</span>
+        <span class="px-2.5 py-1 rounded-lg bg-blue-400/15 border border-blue-300/30 text-blue-100">Ranking skor</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20">Main - Menang - Kalah</span>
       </div>
     </aside>
 
@@ -127,7 +127,7 @@
 
         <label class="flex items-start gap-2.5 text-[11px] text-slate-500">
           <input id="agree" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
-          <span>Saya menyetujui data digunakan untuk keperluan administrasi dan ranking klub.</span>
+          <span>Saya menyetujui data digunakan untuk keperluan administrasi dan klasemen klub.</span>
         </label>
 
         <button type="submit" id="registerBtn" class="w-full h-11 rounded-xl pb-btn text-[12px] font-bold disabled:opacity-60 transition-colors flex items-center justify-center gap-2">
@@ -145,7 +145,7 @@
       <h2 class="font-display text-xl font-bold mt-4">Pendaftaran berhasil</h2>
       <p class="text-[12px] text-slate-500 mt-1.5">Akunmu sudah aktif. Nomor anggota:</p>
       <p id="newMemberNumber" class="mt-2 inline-block px-4 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 font-display text-lg font-bold">-</p>
-      <p class="text-[11px] text-slate-400 mt-3">Kamu bisa langsung membuka dashboard untuk melihat profil dan poin.</p>
+      <p class="text-[11px] text-slate-400 mt-3">Kamu bisa langsung membuka dashboard untuk melihat profil dan statistik.</p>
       <button type="button" id="goDashboard" class="mt-5 w-full h-11 rounded-xl pb-btn text-[12px] font-bold">Buka dashboard</button>
       <a href="index.html" class="mt-3 inline-block text-[11px] font-bold text-slate-400 hover:text-slate-600">Kembali ke beranda</a>
     </div>
@@ -298,5 +298,6 @@
       });
     })();
   </script>
+  <script src="assets/whatsapp-fab.js"></script>
 </body>
 </html>

@@ -12,6 +12,10 @@ const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
 
+// Vercel/edge meneruskan X-Forwarded-For; aktifkan trust proxy agar
+// express-rate-limit mengenali IP pengguna dengan benar.
+app.set('trust proxy', 1);
+
 // ---------- Keamanan & parsing ----------
 app.use(helmet());
 app.use(
@@ -52,6 +56,7 @@ app.use('/api/leaderboard', require('./routes/leaderboard.routes'));
 app.use('/api/settings', require('./routes/setting.routes'));
 app.use('/api/gallery', require('./routes/gallery.routes'));
 app.use('/api/events', require('./routes/event.routes'));
+app.use('/api/products', require('./routes/product.routes'));
 app.use('/api/audit-logs', require('./routes/audit.routes'));
 
 // ---------- 404 & error terpusat ----------

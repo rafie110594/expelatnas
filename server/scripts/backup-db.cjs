@@ -12,23 +12,38 @@ const prisma = require('../src/config/prisma');
 const TABLES = [
   'User',
   'MemberProfile',
-  'RankSetting',
   'Match',
   'MatchParticipant',
-  'PointTransaction',
   'Gallery',
   'Event',
+  'Product',
+  'ProductVariant',
+  'ProductImage',
   'ClubSettings',
   'AuditLog',
   'RefreshToken',
 ];
 
+const LEGACY_TABLES = ['RankSetting'];
+
+async function existingTables(names) {
+  const rows = await prisma.$queryRawUnsafe(
+    `SELECT table_name FROM information_schema.tables
+     WHERE table_schema = 'public' AND table_name = ANY($1::text[])`,
+    names
+  );
+  return new Set(rows.map((r) => r.table_name));
+}
+
 async function main() {
   const outDir = process.env.BACKUP_DIR || path.join(process.cwd(), 'backups');
   fs.mkdirSync(outDir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const present = await existingTables(TABLES.concat(LEGACY_TABLES));
+  const tables = TABLES.filter((t) => present.has(t))
+    .concat(LEGACY_TABLES.filter((t) => present.has(t)));
   const data = {};
-  for (const table of TABLES) {
+  for (const table of tables) {
     data[table] = await prisma.$queryRawUnsafe(`SELECT * FROM "${table}"`);
     console.log(`${table}: ${data[table].length}`);
   }

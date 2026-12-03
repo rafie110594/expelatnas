@@ -196,10 +196,6 @@
         <span class="material-symbols-outlined text-[20px]">groups</span>
         <span>Member</span>
       </a>
-      <a href="#ranks" data-admin-nav="ranks" class="admin-nav-link">
-        <span class="material-symbols-outlined text-[20px]">tune</span>
-        <span>Rank &amp; Poin</span>
-      </a>
       <a href="#schedule" data-admin-nav="schedule" class="admin-nav-link">
         <span class="material-symbols-outlined text-[20px]">schedule</span>
         <span>Jadwal Latihan</span>
@@ -211,6 +207,10 @@
       <a href="#gallery" data-admin-nav="gallery" class="admin-nav-link">
         <span class="material-symbols-outlined text-[20px]">photo_library</span>
         <span>Galeri</span>
+      </a>
+      <a href="#shop" data-admin-nav="shop" class="admin-nav-link">
+        <span class="material-symbols-outlined text-[20px]">storefront</span>
+        <span>Toko</span>
       </a>
     </nav>
 
@@ -288,11 +288,6 @@
             <p class="font-label-md text-xs font-bold text-slate-900 mt-1.5">Member</p>
             <p class="font-body-sm text-[10px] text-slate-500 mt-0.5">Kelola anggota klub</p>
           </a>
-          <a href="#ranks" class="rounded-xl border border-indigo-200 bg-indigo-50 p-3 hover:bg-indigo-100 transition-colors">
-            <span class="material-symbols-outlined text-indigo-600 text-[22px]">tune</span>
-            <p class="font-label-md text-xs font-bold text-slate-900 mt-1.5">Rank &amp; Poin</p>
-            <p class="font-body-sm text-[10px] text-slate-500 mt-0.5">Atur tier dan aturan poin</p>
-          </a>
           <a href="#schedule" class="rounded-xl border border-amber-200 bg-amber-50 p-3 hover:bg-amber-100 transition-colors">
             <span class="material-symbols-outlined text-amber-600 text-[22px]">schedule</span>
             <p class="font-label-md text-xs font-bold text-slate-900 mt-1.5">Jadwal</p>
@@ -337,29 +332,29 @@
           <div class="flex items-center justify-between pl-1">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded font-label-sm text-[11px] bg-blue-600 text-white uppercase font-bold tracking-wide">TIM A</span>
-              <span class="font-label-md text-xs font-bold text-slate-900">Pihak Pemenang</span>
+              <span class="font-label-md text-xs font-bold text-slate-900">Tim A</span>
             </div>
-            <span class="font-label-sm text-xs text-blue-700 font-bold flex items-center gap-1 bg-blue-100/80 px-2 py-0.5 rounded-full">
-              <span class="material-symbols-outlined text-[15px]">military_tech</span> WINNER
+            <span class="hidden font-label-sm text-xs text-blue-700 font-bold items-center gap-1 bg-blue-100/80 px-2 py-0.5 rounded-full" id="teamAWinBadge">
+              <span class="material-symbols-outlined text-[15px]">military_tech</span> MENANG
             </span>
           </div>
           <div class="space-y-2 pl-1">
             <div>
               <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Pemain 1</label>
+              <input class="w-full mb-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400" id="teamA1Search" type="search" placeholder="Cari nama pemain..." autocomplete="off" aria-label="Cari pemain Tim A Pemain 1" />
               <div class="bg-white rounded-lg p-2.5 flex items-center justify-between gap-2 border border-slate-200 shadow-2xs">
                 <select class="w-full min-w-0 bg-transparent text-sm text-slate-900 font-semibold focus:outline-none" id="teamA1"></select>
-                <span class="font-label-sm text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded shrink-0" id="teamA1Pts">— Pts</span>
               </div>
             </div>
             <div id="team-a-player-2">
               <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Pemain 2</label>
+              <input class="w-full mb-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400" id="teamA2Search" type="search" placeholder="Cari nama pemain..." autocomplete="off" aria-label="Cari pemain Tim A Pemain 2" />
               <div class="bg-white rounded-lg p-2.5 flex items-center justify-between gap-2 border border-slate-200 shadow-2xs">
                 <select class="w-full min-w-0 bg-transparent text-sm text-slate-900 font-semibold focus:outline-none" id="teamA2"></select>
-                <span class="font-label-sm text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded shrink-0" id="teamA2Pts">— Pts</span>
               </div>
             </div>
             <div class="pt-1.5 flex items-center justify-between">
-              <span class="font-label-md text-xs font-bold text-slate-700">Skor Poin Akhir</span>
+              <span class="font-label-md text-xs font-bold text-slate-700">Skor Akhir</span>
               <div class="flex items-center gap-2">
                 <button class="w-9 h-9 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:scale-95 transition-transform shadow-2xs font-bold" onclick="adjustScore('scoreA', -1)" type="button">
                   <span class="material-symbols-outlined text-[18px]">remove</span>
@@ -385,29 +380,29 @@
           <div class="flex items-center justify-between pl-1">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded font-label-sm text-[11px] bg-slate-600 text-white uppercase font-bold tracking-wide">TIM B</span>
-              <span class="font-label-md text-xs font-bold text-slate-900">Pihak Lawan</span>
+              <span class="font-label-md text-xs font-bold text-slate-900">Tim B</span>
             </div>
-            <span class="font-label-sm text-xs text-slate-600 font-bold flex items-center gap-1 bg-slate-200/80 px-2 py-0.5 rounded-full">
-              <span class="material-symbols-outlined text-[15px]">close</span> RUNNER-UP
+            <span class="hidden font-label-sm text-xs text-slate-700 font-bold items-center gap-1 bg-slate-200/80 px-2 py-0.5 rounded-full" id="teamBWinBadge">
+              <span class="material-symbols-outlined text-[15px]">military_tech</span> MENANG
             </span>
           </div>
           <div class="space-y-2 pl-1">
             <div>
               <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Pemain 1</label>
+              <input class="w-full mb-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400" id="teamB1Search" type="search" placeholder="Cari nama pemain..." autocomplete="off" aria-label="Cari pemain Tim B Pemain 1" />
               <div class="bg-white rounded-lg p-2.5 flex items-center justify-between gap-2 border border-slate-200 shadow-2xs">
                 <select class="w-full min-w-0 bg-transparent text-sm text-slate-900 font-semibold focus:outline-none" id="teamB1"></select>
-                <span class="font-label-sm text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded shrink-0" id="teamB1Pts">— Pts</span>
               </div>
             </div>
             <div id="team-b-player-2">
               <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Pemain 2</label>
+              <input class="w-full mb-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400" id="teamB2Search" type="search" placeholder="Cari nama pemain..." autocomplete="off" aria-label="Cari pemain Tim B Pemain 2" />
               <div class="bg-white rounded-lg p-2.5 flex items-center justify-between gap-2 border border-slate-200 shadow-2xs">
                 <select class="w-full min-w-0 bg-transparent text-sm text-slate-900 font-semibold focus:outline-none" id="teamB2"></select>
-                <span class="font-label-sm text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded shrink-0" id="teamB2Pts">— Pts</span>
               </div>
             </div>
             <div class="pt-1.5 flex items-center justify-between">
-              <span class="font-label-md text-xs font-bold text-slate-700">Skor Poin Akhir</span>
+              <span class="font-label-md text-xs font-bold text-slate-700">Skor Akhir</span>
               <div class="flex items-center gap-2">
                 <button class="w-9 h-9 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-slate-700 hover:bg-slate-50 active:scale-95 transition-transform shadow-2xs font-bold" onclick="adjustScore('scoreB', -1)" type="button">
                   <span class="material-symbols-outlined text-[18px]">remove</span>
@@ -423,14 +418,14 @@
 
       </section>
 
-      <!-- Realtime Point Calculation Preview Card -->
+      <!-- Pratinjau Hasil Pertandingan -->
       <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-3">
         <div class="flex items-center justify-between pb-2 border-b border-slate-100">
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-blue-600 text-[21px]">calculate</span>
-            <h3 class="font-headline-sm text-base font-bold text-slate-900">Kalkulasi Poin Otomatis</h3>
+            <h3 class="font-headline-sm text-base font-bold text-slate-900">Pratinjau Hasil</h3>
           </div>
-          <span class="font-label-sm text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md" id="calcRule">WIN +3 | LOSS -2</span>
+          <span class="font-label-sm text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md" id="calcRule">Skor tertinggi menang</span>
         </div>
 
         <!-- Match Outcome Status Bar -->
@@ -438,8 +433,8 @@
           <div class="flex items-center gap-2.5">
             <span class="material-symbols-outlined text-slate-400 text-[24px]" id="calcStatusIcon">pending</span>
             <div>
-              <p class="font-label-md text-xs font-bold text-slate-900" id="calcStatusText">Masukkan skor kedua sisi untuk pratinjau</p>
-              <p class="font-body-sm text-[11px] text-slate-500 font-medium" id="calcStatusSub">Poin +3 pemenang / -2 pihak kalah</p>
+              <p class="font-label-md text-xs font-bold text-slate-900" id="calcStatusText">Masukkan skor kedua tim untuk pratinjau</p>
+              <p class="font-body-sm text-[11px] text-slate-500 font-medium" id="calcStatusSub">Tim dengan skor tertinggi otomatis menang</p>
             </div>
           </div>
           <span class="font-headline-md text-2xl font-bold text-blue-700 tracking-wider" id="calcScore">0 - 0</span>
@@ -451,34 +446,30 @@
         <!-- Action Buttons -->
         <div class="pt-2 flex flex-col gap-2">
           <button class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-headline-sm text-base font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-600/25 active:scale-[0.98] transition-all" id="btn-save-match" type="button">
-            <span class="material-symbols-outlined text-[20px]">save</span> Simpan &amp; Update Ranking
+            <span class="material-symbols-outlined text-[20px]">save</span> Simpan Pertandingan
           </button>
           <button class="w-full py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-label-md text-xs font-bold hover:bg-slate-200 transition-colors flex items-center justify-center gap-1.5" id="btn-reset-form" type="button">
             <span class="material-symbols-outlined text-[17px]">restart_alt</span> Reset Form Pertandingan
           </button>
         </div>
       </section>
-      </div>
 
-      <div data-admin-panel="ranks" class="hidden space-y-4">
-      <!-- Ranking Rules & Threshold Config -->
-      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-3">
-        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+      <!-- Danger Zone: Reset Semua Skor -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm border border-red-200/90 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-red-100">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-blue-600 text-[20px]">tune</span>
-            <h3 class="font-headline-sm text-base font-bold text-slate-900">Aturan Tier Ranking</h3>
+            <span class="material-symbols-outlined text-red-600 text-[21px]">restart_alt</span>
+            <h3 class="font-headline-sm text-base font-bold text-red-700">Reset Semua Skor</h3>
           </div>
-          <button class="font-label-sm text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-0.5" id="btn-edit-ranks" type="button">
-            <span class="material-symbols-outlined text-[16px]">edit</span> Ubah Standar
-          </button>
+          <span class="font-label-sm text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-md">ZONA BAHAYA</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-slate-800" id="rankTierGrid"></div>        <!-- Rule Footer Note -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-slate-600">
-          <span class="font-label-sm text-[11px] font-medium flex items-center gap-1">
-            <span class="material-symbols-outlined text-[15px] text-blue-600">info</span> <span id="rulePoints">Nilai Menang: +3 Pts | Kalah: -2 Pts</span>
-          </span>
-          <span class="font-label-sm text-[11px] font-semibold text-slate-500" id="ruleReg">Registrasi: -</span>
-        </div>
+        <p class="font-body-sm text-[11px] text-slate-600 bg-red-50 border border-red-200 rounded-lg p-2.5">
+          Menghapus <strong>seluruh riwayat pertandingan</strong> secara permanen dan mengembalikan semua skor ke 0.
+          Gunakan di akhir periode setelah pemenang ditetapkan. Tindakan ini tidak dapat dibatalkan.
+        </p>
+        <button class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-label-md text-xs font-bold flex items-center justify-center gap-1.5 shadow-md shadow-red-600/20 active:scale-[0.98] transition-all" id="btn-reset-all-scores" type="button">
+          <span class="material-symbols-outlined text-[17px]">delete_sweep</span> Reset Semua Skor
+        </button>
       </section>
       </div>
 
@@ -599,32 +590,26 @@
       </section>
       </div>
 
-      <!-- ===== MODAL: Pengaturan Poin & Rank ===== -->
-      <div class="fixed inset-0 z-[70] bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4" id="modalRank">
-        <div class="bg-white rounded-2xl w-full max-w-md p-4 shadow-xl border border-slate-200 max-h-[85vh] overflow-y-auto space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-            <h3 class="font-headline-sm text-base font-bold text-slate-900">Aturan Poin &amp; Rank</h3>
-            <button class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center" onclick="closeModal('modalRank')" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      <div data-admin-panel="shop" class="hidden space-y-4">
+      <!-- ===== Manajemen Toko ===== -->
+      <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-3">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-blue-600 text-[20px]">storefront</span>
+            <h3 class="font-headline-sm text-base font-bold text-slate-900">Manajemen Toko</h3>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Poin Menang</label>
-              <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="cfgWin" type="number" min="0" max="100" />
-            </div>
-            <div>
-              <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Poin Kalah</label>
-              <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="cfgLoss" type="number" min="-100" max="0" />
-            </div>
-          </div>
-          <label class="flex items-center gap-2 text-xs text-slate-700 font-medium">
-            <input class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" id="cfgReg" type="checkbox" /> Pendaftaran publik dibuka
-          </label>
-          <p class="font-body-sm text-[11px] text-slate-500">Aturan poin baru hanya berlaku untuk pertandingan berikutnya — ledger lama tidak diubah.</p>
-          <div class="space-y-2 pt-1 border-t border-slate-100" id="rankRows"></div>
-          <button class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-label-md text-xs font-bold shadow-md transition-colors" id="btnSaveRankCfg" type="button">
-            Simpan Pengaturan
+          <button class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-label-sm text-xs font-bold shadow-2xs transition-colors flex items-center gap-1" id="btnAddProduct" type="button">
+            <span class="material-symbols-outlined text-[15px]">add</span> Produk
           </button>
         </div>
+        <div class="flex items-center gap-1.5" id="productFilterChips">
+          <button class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-label-sm text-xs font-bold" data-st="ALL" type="button">Semua</button>
+          <button class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-label-sm text-xs font-bold" data-st="PUBLISHED" type="button">Terbit</button>
+          <button class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-label-sm text-xs font-bold" data-st="DRAFT" type="button">Draf</button>
+        </div>
+        <div class="space-y-2" id="productAdminList"></div>
+        <button class="w-full py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-600 font-label-sm text-xs font-semibold hover:bg-slate-100 transition-colors hidden" id="productAdminMore" type="button">Muat lebih banyak</button>
+      </section>
       </div>
 
       <!-- ===== MODAL: Koreksi Skor ===== -->
@@ -650,7 +635,31 @@
             <textarea class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="corrReason" maxlength="500" rows="3" placeholder="mis. Input skor terbalik saat pencatatan awal"></textarea>
           </div>
           <button class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-label-md text-xs font-bold shadow-md transition-colors" id="btnSaveCorrection" type="button">
-            Terapkan Koreksi (Reversal Poin)
+            Terapkan Koreksi
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== MODAL: Reset Semua Skor ===== -->
+      <div class="fixed inset-0 z-[70] bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4" id="modalResetScores">
+        <div class="bg-white rounded-2xl w-full max-w-md p-4 shadow-xl border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <h3 class="font-headline-sm text-base font-bold text-red-700">Reset Semua Skor</h3>
+            <button class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center" onclick="closeModal('modalResetScores')" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button>
+          </div>
+          <p class="font-body-sm text-[11px] text-red-700 bg-red-50 border border-red-200 rounded-lg p-2.5">
+            <strong id="resetScoreCount">-</strong> pertandingan akan dihapus permanen. Riwayat pertandingan member ikut terhapus dan klasemen kembali ke 0.
+          </p>
+          <div>
+            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Ketik <span class="text-red-600">RESET</span> untuk konfirmasi</label>
+            <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-red-500" id="resetConfirmInput" type="text" autocomplete="off" placeholder="RESET" maxlength="10" />
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Catatan (opsional)</label>
+            <textarea class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-red-500 resize-none" id="resetReason" maxlength="500" rows="2" placeholder="mis. Reset akhir periode Desember 2026"></textarea>
+          </div>
+          <button class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-label-md text-xs font-bold shadow-md transition-colors" id="btnConfirmResetScores" type="button" disabled>
+            Hapus Semua Skor
           </button>
         </div>
       </div>
@@ -694,10 +703,6 @@
             <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">No. HP (opsional)</label>
             <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="memPhone" maxlength="20" type="text" />
           </div>
-          <div class="mem-create-only">
-            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Poin Awal</label>
-            <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="memInitialPoints" type="number" value="0" />
-          </div>
           <div class="mem-edit-only hidden">
             <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Status Keanggotaan</label>
             <select class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="memStatus">
@@ -707,28 +712,6 @@
           </div>
           <button class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-label-md text-xs font-bold shadow-md transition-colors" id="btnSaveMember" type="button">
             Simpan Member
-          </button>
-        </div>
-      </div>
-
-      <!-- ===== MODAL: Penyesuaian Poin ===== -->
-      <div class="fixed inset-0 z-[70] bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4" id="modalPoints">
-        <div class="bg-white rounded-2xl w-full max-w-md p-4 shadow-xl border border-slate-200 space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-            <h3 class="font-headline-sm text-base font-bold text-slate-900">Penyesuaian Poin Manual</h3>
-            <button class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center" onclick="closeModal('modalPoints')" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button>
-          </div>
-          <p class="font-body-sm text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2" id="ptsInfo"></p>
-          <div>
-            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Delta Poin (mis. 5 atau -3)</label>
-            <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="ptsDelta" type="number" min="-999" max="999" />
-          </div>
-          <div>
-            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Alasan (min. 3 karakter)</label>
-            <textarea class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="ptsReason" maxlength="500" rows="3" placeholder="mis. Hadiah juara minileague internal"></textarea>
-          </div>
-          <button class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-label-md text-xs font-bold shadow-md transition-colors" id="btnSavePoints" type="button">
-            Terapkan Penyesuaian
           </button>
         </div>
       </div>
@@ -825,10 +808,62 @@
         </div>
       </div>
 
+      <!-- ===== MODAL: Produk Toko (Tambah / Ubah) ===== -->
+      <div class="fixed inset-0 z-[70] bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4" id="modalProduct">
+        <div class="bg-white rounded-2xl w-full max-w-lg p-4 shadow-xl border border-slate-200 max-h-[88vh] overflow-y-auto space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <h3 class="font-headline-sm text-base font-bold text-slate-900" id="prodModalTitle">Tambah Produk</h3>
+            <button class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center" onclick="closeModal('modalProduct')" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button>
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Nama Produk</label>
+            <input class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="prodName" maxlength="160" type="text" />
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Deskripsi (opsional)</label>
+            <textarea class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 resize-none" id="prodDesc" maxlength="3000" rows="3"></textarea>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block font-label-sm text-[11px] font-bold text-slate-600">Varian &amp; Harga</label>
+              <button class="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center gap-0.5" id="btnAddVariant" type="button"><span class="material-symbols-outlined text-[15px]">add</span> Varian</button>
+            </div>
+            <div class="space-y-2" id="prodVariants"></div>
+            <p class="mt-1 text-[10px] text-slate-400">Contoh label: S, M, L, XXL, 1 tube, 1 slop.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Foto Utama</label>
+              <input class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700 file:font-bold file:text-[11px]" id="prodCover" accept="image/jpeg,image/png,image/webp,image/gif" type="file" />
+            </div>
+            <div>
+              <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Status</label>
+              <select class="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" id="prodPublished">
+                <option value="true">Terbit</option>
+                <option value="false">Draf</option>
+              </select>
+            </div>
+          </div>
+          <div id="prodCoverWrap" class="hidden">
+            <p class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Foto utama saat ini</p>
+            <img alt="" class="h-20 w-20 rounded-lg object-cover border border-slate-200" id="prodCoverCurrent" />
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] font-bold text-slate-600 mb-1">Foto Tambahan (opsional, maks. 5)</label>
+            <input class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700 file:font-bold file:text-[11px]" id="prodImages" accept="image/jpeg,image/png,image/webp,image/gif" multiple type="file" />
+            <div class="mt-2 flex flex-wrap gap-2" id="prodExistingImages"></div>
+          </div>
+          <p class="font-body-sm text-[11px] text-slate-500" id="prodHint"></p>
+          <button class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-label-md text-xs font-bold shadow-md transition-colors" id="btnSaveProduct" type="button">
+            Simpan Produk
+          </button>
+        </div>
+      </div>
+
       <!-- Toast Alert Container -->
       <div class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white px-4 py-2.5 rounded-full font-label-md text-xs font-bold shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300" id="save-toast">
         <span class="material-symbols-outlined text-[18px] text-emerald-400">verified</span>
-        Skor Terkirim &amp; Ladder Ranking Diperbarui!
+        Skor pertandingan tersimpan
       </div>
 
     </div>
@@ -857,11 +892,6 @@
         <span class="material-symbols-outlined text-[21px]">groups</span>
         <span class="tracking-tight">Member</span>
       </a>
-      <a href="#ranks" data-admin-nav="ranks" class="admin-mobile-link" aria-label="Rank dan poin">
-        <span class="admin-mobile-indicator absolute top-0 w-8 h-0.5 rounded-full bg-blue-600"></span>
-        <span class="material-symbols-outlined text-[21px]">tune</span>
-        <span class="tracking-tight">Rank</span>
-      </a>
       <a href="#schedule" data-admin-nav="schedule" class="admin-mobile-link" aria-label="Jadwal latihan">
         <span class="admin-mobile-indicator absolute top-0 w-8 h-0.5 rounded-full bg-blue-600"></span>
         <span class="material-symbols-outlined text-[21px]">schedule</span>
@@ -876,6 +906,11 @@
         <span class="admin-mobile-indicator absolute top-0 w-8 h-0.5 rounded-full bg-blue-600"></span>
         <span class="material-symbols-outlined text-[21px]">photo_library</span>
         <span class="tracking-tight">Galeri</span>
+      </a>
+      <a href="#shop" data-admin-nav="shop" class="admin-mobile-link" aria-label="Toko">
+        <span class="admin-mobile-indicator absolute top-0 w-8 h-0.5 rounded-full bg-blue-600"></span>
+        <span class="material-symbols-outlined text-[21px]">storefront</span>
+        <span class="tracking-tight">Toko</span>
       </a>
     </div>
   </nav>
@@ -926,7 +961,7 @@
     // ============================================================
     // State global
     // ============================================================
-    var SETTINGS = null;   // { club, ranks, stats }
+    var SETTINGS = null;   // { club, stats }
     var MEMBERS = [];      // cache member aktif (dropdown pemain)
     var MEM_ROWS = {};     // baris member terakhir dirender (id -> item)
     var EV_ROWS = {};      // baris agenda terakhir dirender
@@ -934,13 +969,17 @@
     var EV_PAGE = 1, EV_TOTAL_PAGES = 1, EV_STATUS = 'ALL';
     var GAL_ROWS = {};     // baris galeri terakhir dirender
     var GAL_PAGE = 1, GAL_TOTAL_PAGES = 1, GAL_CAT = 'ALL';
+    var PROD_ROWS = {};    // baris produk terakhir dirender
+    var PROD_PAGE = 1, PROD_TOTAL_PAGES = 1, PROD_STATUS = 'ALL';
+    var PROD_ID = null;
+    var PROD_REMOVE_IDS = [];
     var MEM_ID = null, MEM_MODE = 'create';
-    var CORR_ID = null, EV_ID = null, PT_ID = null, GAL_ID = null;
+    var CORR_ID = null, EV_ID = null, GAL_ID = null;
 
     // ============================================================
     // Navigasi panel admin (hash router)
     // ============================================================
-    var ADMIN_PANELS = ['overview', 'scores', 'matches', 'members', 'ranks', 'schedule', 'events', 'gallery'];
+    var ADMIN_PANELS = ['overview', 'scores', 'matches', 'members', 'schedule', 'events', 'gallery', 'shop'];
 
     function activeAdminPanel() {
       var name = (window.location.hash || '').replace(/^#/, '');
@@ -978,12 +1017,13 @@
         loadMembers(true);
         loadEventsAdmin(true);
         loadGalleryAdmin(true);
+        loadProductsAdmin(true);
         updateCalc();
       });
     }
 
     // ============================================================
-    // Pengaturan (tier, poin) + KPI
+    // Pengaturan klub + KPI
     // ============================================================
     function loadSettings() {
       return api.get('/settings').then(function (data) {
@@ -992,45 +1032,8 @@
       }).catch(function () { /* biarkan default */ });
     }
 
-    function rankOf(pts) {
-      var rs = (SETTINGS && SETTINGS.ranks) || [];
-      var lowest = null;
-      for (var i = 0; i < rs.length; i++) {
-        var r = rs[i];
-        if (r.isActive === false) continue;
-        if (!lowest || (r.minPoints || 0) < (lowest.minPoints || 0)) lowest = r;
-        if (pts >= (r.minPoints || 0) &&
-            (r.maxPoints == null || pts <= r.maxPoints)) return r;
-      }
-      return lowest;
-    }
-
     function fillSettingsUI() {
       var club = (SETTINGS && SETTINGS.club) || {};
-      var tierBox = document.getElementById('rankTierGrid');
-      if (tierBox) {
-        var tierStyle = {
-          A: 'bg-blue-50/70 border-blue-200/80 text-blue-700',
-          'B+': 'bg-blue-50/60 border-blue-200/70 text-blue-700',
-          B: 'bg-sky-50/70 border-sky-200/80 text-sky-700',
-          C: 'bg-indigo-50/70 border-indigo-200/80 text-indigo-700',
-          D: 'bg-slate-50 border-slate-200 text-slate-600'
-        };
-        tierBox.innerHTML = ((SETTINGS && SETTINGS.ranks) || []).map(function (rk) {
-          var lo = rk.minPoints != null ? rk.minPoints : 0;
-          var range = rk.maxPoints != null ? lo + ' - ' + rk.maxPoints + ' Pts' : '>= ' + lo + ' Pts';
-          var st = tierStyle[rk.name] || tierStyle.D;
-          var off = rk.isActive === false;
-          return '<div class="border rounded-xl p-2.5 flex items-center justify-between gap-2 ' + st + (off ? ' opacity-55' : '') + '">' +
-            '<div class="flex items-center gap-2 min-w-0"><span class="w-6 h-6 rounded bg-slate-700 text-white font-label-sm text-xs font-bold flex items-center justify-center shrink-0">' + esc(rk.name) + '</span>' +
-            '<span class="font-label-md text-xs font-bold text-slate-900 truncate">Tier ' + esc(rk.name) + (off ? ' <span class="text-[9px] font-bold uppercase text-slate-500">(nonaktif)</span>' : '') + '</span></div>' +
-            '<span class="font-label-sm text-[11px] font-bold whitespace-nowrap">' + esc(range) + '</span></div>';
-        }).join('') || '<p class="text-xs text-slate-400">Belum ada rank.</p>';
-      }      var w = club.pointsWin != null ? club.pointsWin : 3;
-      var l = club.pointsLoss != null ? club.pointsLoss : -2;
-      setEl('rulePoints', 'Nilai Menang: +' + w + ' Pts | Kalah: ' + l + ' Pts');
-      setEl('calcRule', 'WIN +' + w + ' | LOSS ' + l);
-      setEl('ruleReg', 'Registrasi: ' + (club.registrationOpen ? 'Dibuka' : 'Ditutup'));
       var st = (SETTINGS && SETTINGS.stats) || {};
       if (st.members != null) setEl('kpiMembers', PBUI.fmtNum(st.members));
       setEl('seasonText',
@@ -1080,31 +1083,35 @@
     function loadMembersCache() {
       return api.get('/members?limit=100&status=ACTIVE').then(function (r) {
         MEMBERS = (r && r.items) || [];
-        ['teamA1', 'teamA2', 'teamB1', 'teamB2'].forEach(fillPlayerSelect);
+        ['teamA1', 'teamA2', 'teamB1', 'teamB2'].forEach(function (id) {
+          fillPlayerSelect(id);
+        });
       }).catch(function () {});
     }
 
-    function fillPlayerSelect(id) {
+    function fillPlayerSelect(id, query) {
       var sel = document.getElementById(id);
       if (!sel) return;
+      var prev = sel.value;
+      var q = String(query || '').trim().toLowerCase();
+      var list = MEMBERS.filter(function (mb) {
+        if (prev && mb.id === prev) return true; // pilihan aktif tetap tampil
+        if (!q) return true;
+        return String(mb.alias || '').toLowerCase().indexOf(q) !== -1 ||
+          String(mb.fullName || '').toLowerCase().indexOf(q) !== -1 ||
+          String(mb.memberNumber || '').toLowerCase().indexOf(q) !== -1;
+      });
       sel.innerHTML = '<option value="">— pilih pemain —</option>' +
-        MEMBERS.map(function (mb) {
+        list.map(function (mb) {
           return '<option value="' + mb.id + '">' + esc(mb.alias || mb.fullName) +
             ' (' + esc(mb.memberNumber || '-') + ')</option>';
         }).join('');
+      if (prev) sel.value = prev;
     }
 
     function memberById(id) {
       for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].id === id) return MEMBERS[i];
       return null;
-    }
-
-    function updatePtsChip(id) {
-      var sel = document.getElementById(id);
-      var chip = document.getElementById(id + 'Pts');
-      if (!sel || !chip) return;
-      var mb = memberById(sel.value);
-      chip.textContent = mb ? mb.currentPoints + ' Pts' : '— Pts';
     }
 
     function chosenPlayers() {
@@ -1129,64 +1136,60 @@
       return el ? parseInt(el.value, 10) : NaN;
     }
 
+    function updateWinBadges(sa, sb) {
+      var aWin = sa != null && sb != null && sa > sb;
+      var bWin = sa != null && sb != null && sb > sa;
+      var aBadge = document.getElementById('teamAWinBadge');
+      var bBadge = document.getElementById('teamBWinBadge');
+      if (aBadge) {
+        aBadge.classList.toggle('hidden', !aWin);
+        aBadge.classList.toggle('flex', aWin);
+      }
+      if (bBadge) {
+        bBadge.classList.toggle('hidden', !bWin);
+        bBadge.classList.toggle('flex', bWin);
+      }
+    }
+
     function updateCalc() {
       var sa = scoreVal('scoreA');
       var sb = scoreVal('scoreB');
       var sides = chosenPlayers();
       var box = document.getElementById('calcMatrix');
-      var club = (SETTINGS && SETTINGS.club) || {};
-      var pw = club.pointsWin != null ? club.pointsWin : 3;
-      var pl = club.pointsLoss != null ? club.pointsLoss : -2;
       setEl('calcScore', (isNaN(sa) ? 0 : sa) + ' - ' + (isNaN(sb) ? 0 : sb));
 
       var picked = sides.A.concat(sides.B);
       var valid = !isNaN(sa) && !isNaN(sb) && sa >= 0 && sb >= 0 && sa !== sb && picked.length >= 2;
+      updateWinBadges(valid ? sa : null, valid ? sb : null);
       if (!valid) {
         setEl('calcStatusIcon', 'pending');
         var ic = document.getElementById('calcStatusIcon');
         if (ic) ic.className = 'material-symbols-outlined text-slate-400 text-[24px]';
-        setEl('calcStatusText', 'Lengkapi pemain & skor kedua sisi');
-        setEl('calcStatusSub', 'Poin +' + pw + ' pemenang / ' + pl + ' pihak kalah');
+        setEl('calcStatusText', 'Lengkapi pemain & skor kedua tim');
+        setEl('calcStatusSub', 'Tim dengan skor tertinggi otomatis menang');
         box.innerHTML = picked.length
-          ? picked.map(function (id) { return calcRow(id, null, pw, pl); }).join('')
-          : '<p class="font-body-sm text-[11px] text-slate-400 text-center py-2">Pilih pemain untuk melihat proyeksi poin.</p>';
+          ? picked.map(function (id) { return calcRow(id, null); }).join('')
+          : '<p class="font-body-sm text-[11px] text-slate-400 text-center py-2">Pilih pemain untuk melihat pratinjau hasil.</p>';
         return;
       }
       var aWin = sa > sb;
       setEl('calcStatusIcon', 'check_circle');
       var ic2 = document.getElementById('calcStatusIcon');
       if (ic2) ic2.className = 'material-symbols-outlined text-emerald-600 text-[24px]';
-      setEl('calcStatusText', 'Sisi ' + (aWin ? 'A' : 'B') + ' MENANG (+' + pw + ' Poin)');
-      setEl('calcStatusSub', 'Sisi ' + (aWin ? 'B' : 'A') + ' KALAH (' + pl + ' Poin)');
-      box.innerHTML = sides.A.map(function (id) { return calcRow(id, aWin, pw, pl); })
-        .concat(sides.B.map(function (id) { return calcRow(id, !aWin, pw, pl); })).join('');
+      setEl('calcStatusText', 'Tim ' + (aWin ? 'A' : 'B') + ' MENANG');
+      setEl('calcStatusSub', 'Skor ' + sa + ' - ' + sb + ' — pemenang dari skor tertinggi');
+      box.innerHTML = sides.A.map(function (id) { return calcRow(id, aWin); })
+        .concat(sides.B.map(function (id) { return calcRow(id, !aWin); })).join('');
     }
 
-    function calcRow(id, isWin, pw, pl) {
+    function calcRow(id, isWin) {
       var mb = memberById(id);
       if (!mb) return '';
-      var cur = mb.currentPoints || 0;
       var dot = isWin === null ? 'bg-slate-300' : (isWin ? 'bg-emerald-500' : 'bg-rose-500');
-      var right = '';
-      if (isWin !== null) {
-        var delta = isWin ? pw : pl;
-        var nxt = cur + delta;
-        var cr = rankOf(cur), nr = rankOf(nxt);
-        var chip, chipCls, arrowCls, newCls;
-        if (isWin) { arrowCls = 'text-emerald-600'; newCls = 'text-emerald-600'; }
-        else { arrowCls = 'text-rose-600'; newCls = 'text-rose-600'; }
-        if (!nr) { chip = 'Belum masuk rank'; chipCls = 'text-slate-600 bg-slate-200'; }
-        else if (cr && cr.id === nr.id) { chip = 'Tetap Rank ' + nr.name; chipCls = 'text-slate-700 bg-slate-200'; }
-        else if (!cr || (nr.order || 0) > (cr.order || 0)) { chip = 'Naik ke Rank ' + nr.name; chipCls = 'text-emerald-700 bg-emerald-100'; }
-        else { chip = 'Turun ke Rank ' + nr.name; chipCls = 'text-rose-700 bg-rose-100'; }
-        right =
-          '<span class="text-slate-500">' + cur + ' Pts</span>' +
-          '<span class="material-symbols-outlined text-[13px] ' + arrowCls + '">arrow_forward</span>' +
-          '<span class="' + newCls + ' font-bold">' + nxt + ' Pts</span>' +
-          '<span class="font-label-sm text-[10px] font-bold ' + chipCls + ' px-1.5 py-0.5 rounded">' + chip + '</span>';
-      } else {
-        right = '<span class="text-slate-500">' + cur + ' Pts</span>';
-      }
+      var right = isWin === null
+        ? ''
+        : '<span class="font-bold ' + (isWin ? 'text-emerald-600' : 'text-rose-600') + '">' +
+          (isWin ? 'MENANG' : 'KALAH') + '</span>';
       return '<div class="flex items-center justify-between p-2.5 bg-slate-50/80 rounded-xl border border-slate-200/70">' +
         '<div class="flex items-center gap-2 min-w-0">' +
         '<span class="w-2.5 h-2.5 rounded-full ' + dot + ' shrink-0"></span>' +
@@ -1197,8 +1200,11 @@
     ['teamA1', 'teamA2', 'teamB1', 'teamB2'].forEach(function (id) {
       var sel = document.getElementById(id);
       if (sel) sel.addEventListener('change', function () {
-        updatePtsChip(id);
         updateCalc();
+      });
+      var search = document.getElementById(id + 'Search');
+      if (search) search.addEventListener('input', function () {
+        fillPlayerSelect(id, search.value);
       });
     });
     ['scoreA', 'scoreB'].forEach(function (id) {
@@ -1219,7 +1225,7 @@
       setTimeout(function () {
         toast.classList.add('opacity-0', 'pointer-events-none');
         toast.classList.remove('opacity-100');
-        if (message && label) label.textContent = ' Skor Terkirim & Ladder Ranking Diperbarui!';
+        if (message && label) label.textContent = ' Skor pertandingan tersimpan';
       }, 2600);
     }
 
@@ -1227,7 +1233,9 @@
       ['teamA1', 'teamA2', 'teamB1', 'teamB2'].forEach(function (id) {
         var s = document.getElementById(id);
         if (s) s.value = '';
-        updatePtsChip(id);
+        var search = document.getElementById(id + 'Search');
+        if (search) search.value = '';
+        fillPlayerSelect(id);
       });
       var sa = document.getElementById('scoreA');
       var sb = document.getElementById('scoreB');
@@ -1250,7 +1258,7 @@
       if (title.length < 3) return showAdminToast('Judul laga minimal 3 karakter');
       if (sides.A.length !== 2 || sides.B.length !== 2) return showAdminToast('Pilih 2 pemain di setiap tim');
       var all = sides.A.concat(sides.B);
-      if (new Set(all).size !== all.length) return showAdminToast('Pemain tidak boleh di kedua sisi');
+      if (new Set(all).size !== all.length) return showAdminToast('Pemain tidak boleh ada di kedua tim');
       if (isNaN(sa) || isNaN(sb) || sa < 0 || sb < 0) return showAdminToast('Skor wajib diisi');
       if (sa === sb) return showAdminToast('Skor tidak boleh seri');
       var payload = {
@@ -1267,7 +1275,7 @@
       }
       if (btnSave) { btnSave.disabled = true; }
       api.post('/matches', payload).then(function () {
-        showAdminToast('Skor tersimpan & poin diperbarui');
+        showAdminToast('Skor pertandingan tersimpan');
         resetForm();
         loadKpi();
         loadMatchLog();
@@ -1282,6 +1290,63 @@
 
     var btnReset = document.getElementById('btn-reset-form');
     if (btnReset) btnReset.addEventListener('click', resetForm);
+
+    // ============================================================
+    // Reset semua skor (zona bahaya)
+    // ============================================================
+    var btnResetAll = document.getElementById('btn-reset-all-scores');
+    var resetConfirmInput = document.getElementById('resetConfirmInput');
+    var btnConfirmReset = document.getElementById('btnConfirmResetScores');
+
+    function updateResetConfirmState() {
+      var ok = resetConfirmInput && resetConfirmInput.value.trim() === 'RESET';
+      if (btnConfirmReset) btnConfirmReset.disabled = !ok;
+    }
+
+    function openResetScoresModal() {
+      setEl('resetScoreCount', 'Memuat...');
+      var reasonEl = document.getElementById('resetReason');
+      if (reasonEl) reasonEl.value = '';
+      if (resetConfirmInput) resetConfirmInput.value = '';
+      updateResetConfirmState();
+      openModal('modalResetScores');
+      api.get('/matches?limit=1').then(function (r) {
+        var total = (r && r.pagination && r.pagination.total != null)
+          ? r.pagination.total
+          : ((SETTINGS && SETTINGS.stats && SETTINGS.stats.matches) || 0);
+        setEl('resetScoreCount', PBUI.fmtNum(total));
+      }).catch(function () {
+        var fallback = (SETTINGS && SETTINGS.stats && SETTINGS.stats.matches) || 0;
+        setEl('resetScoreCount', PBUI.fmtNum(fallback));
+      });
+    }
+
+    function confirmResetScores() {
+      if (!resetConfirmInput || resetConfirmInput.value.trim() !== 'RESET') {
+        return showAdminToast('Ketik RESET untuk konfirmasi');
+      }
+      var reasonEl = document.getElementById('resetReason');
+      var reason = (reasonEl && reasonEl.value ? reasonEl.value : '').trim();
+      if (btnConfirmReset) btnConfirmReset.disabled = true;
+      api.del('/matches', { body: { confirm: 'RESET', reason: reason } }).then(function (r) {
+        closeModal('modalResetScores');
+        var n = (r && r.deletedMatches != null) ? r.deletedMatches : 0;
+        showAdminToast('Semua skor direset (' + n + ' laga)');
+        resetForm();
+        loadKpi();
+        loadMatchLog();
+        loadMembersCache();
+        loadSettings();
+      }).catch(function (e) {
+        showAdminToast(e.message || 'Gagal mereset skor');
+      }).then(function () {
+        updateResetConfirmState();
+      });
+    }
+
+    if (btnResetAll) btnResetAll.addEventListener('click', openResetScoresModal);
+    if (resetConfirmInput) resetConfirmInput.addEventListener('input', updateResetConfirmState);
+    if (btnConfirmReset) btnConfirmReset.addEventListener('click', confirmResetScores);
 
     // ============================================================
     // Log pertandingan + koreksi skor
@@ -1330,7 +1395,7 @@
     function openCorrection(id, sa, sb, title) {
       CORR_ID = id;
       setEl('corrInfo', 'Laga: ' + title + ' — skor lama ' + sa + '-' + sb +
-        '. Koreksi membatalkan poin lama (reversal) lalu menerapkan ulang sesuai skor baru; skor asli & riwayat tetap tersimpan.');
+        '. Skor baru akan menggantikan hasil lama; skor asli & riwayat koreksi tetap tersimpan.');
       document.getElementById('corrA').value = sa;
       document.getElementById('corrB').value = sb;
       document.getElementById('corrReason').value = '';
@@ -1349,7 +1414,7 @@
       api.patch('/matches/' + CORR_ID + '/correct', { teamAScore: sa, teamBScore: sb, reason: reason })
         .then(function () {
           closeModal('modalCorrection');
-          showAdminToast('Koreksi diterapkan — poin dihitung ulang');
+          showAdminToast('Koreksi skor diterapkan');
           loadKpi();
           loadMatchLog();
           loadMembersCache();
@@ -1397,13 +1462,10 @@
         ' <span class="text-slate-400 font-normal">(' + esc(mb.memberNumber || '-') + ')</span></p>' +
         '<p class="font-body-sm text-[11px] text-slate-500 truncate">' + esc(mb.email) +
         ' | ' + esc(mb.gender === 'LAKI_LAKI' ? 'Laki-laki' : mb.gender === 'PEREMPUAN' ? 'Perempuan' : '-') +
-        ' • Rank ' + esc(mb.rank ? mb.rank.name : '-') + ' ' + stChip + '</p>' +
+        ' ' + stChip + '</p>' +
         '</div>' +
         '<div class="flex items-center gap-1.5 shrink-0">' +
-        '<span class="font-label-sm text-xs font-bold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded">' +
-        mb.currentPoints + ' Pts</span>' +
         '<button class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-blue-600 hover:bg-blue-50 transition-colors" title="Ubah data" type="button" onclick="openMemberEdit(\'' + mb.id + '\')"><span class="material-symbols-outlined text-[15px]">edit</span></button>' +
-        '<button class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-amber-600 hover:bg-amber-50 transition-colors" title="Sesuaikan poin" type="button" onclick="openPointsModal(\'' + mb.id + '\')"><span class="material-symbols-outlined text-[15px]">add_circle</span></button>' +
         toggleBtn +
         '</div></div>';
     }
@@ -1444,7 +1506,6 @@
       document.getElementById('memEmail').value = '';
       document.getElementById('memPassword').value = '';
       document.getElementById('memPhone').value = '';
-      document.getElementById('memInitialPoints').value = '0';
       openModal('modalMember');
     });
 
@@ -1475,14 +1536,11 @@
       if (MEM_MODE === 'create') {
         var email = (document.getElementById('memEmail').value || '').trim().toLowerCase();
         var pass = document.getElementById('memPassword').value || '';
-        var ipRaw = document.getElementById('memInitialPoints').value;
-        var ip = ipRaw === '' ? 0 : parseInt(ipRaw, 10);
         if (!email) return showAdminToast('Email wajib diisi');
         if (pass.length < 8) return showAdminToast('Kata sandi minimal 8 karakter');
-        if (isNaN(ip) || ip < 0) return showAdminToast('Poin awal tidak valid');
         req = api.post('/members', {
           fullName: name, alias: alias || null, gender: gender, birthDate: birthDate || undefined,
-          email: email, password: pass, initialPoints: ip, phone: phone || undefined,
+          email: email, password: pass, phone: phone || undefined,
         });
       } else {
         req = api.patch('/members/' + MEM_ID, {
@@ -1515,35 +1573,6 @@
         showAdminToast(e.message || 'Gagal mengubah status');
       });
     }
-
-    function openPointsModal(id) {
-      var mb = MEM_ROWS[id];
-      if (!mb) return;
-      PT_ID = id;
-      setEl('ptsInfo', mb.fullName + ' (' + (mb.memberNumber || '-') + ') — poin saat ini: ' +
-        mb.currentPoints + ' • Rank ' + (mb.rank ? mb.rank.name : '-'));
-      document.getElementById('ptsDelta').value = '';
-      document.getElementById('ptsReason').value = '';
-      openModal('modalPoints');
-    }
-
-    var btnSavePoints = document.getElementById('btnSavePoints');
-    if (btnSavePoints) btnSavePoints.addEventListener('click', function () {
-      var delta = parseInt(document.getElementById('ptsDelta').value, 10);
-      var reason = (document.getElementById('ptsReason').value || '').trim();
-      if (isNaN(delta) || delta === 0) return showAdminToast('Delta poin tidak boleh 0');
-      if (reason.length < 3) return showAdminToast('Alasan wajib diisi');
-      btnSavePoints.disabled = true;
-      api.post('/members/' + PT_ID + '/points', { delta: delta, reason: reason })
-        .then(function () {
-          closeModal('modalPoints');
-          showAdminToast('Penyesuaian poin tercatat di ledger');
-          loadMembers(true);
-          loadMembersCache();
-        }).catch(function (e) {
-          showAdminToast(e.message || 'Gagal menyesuaikan poin');
-        }).then(function () { btnSavePoints.disabled = false; });
-    });
 
     // ============================================================
     // Manajemen agenda (event)
@@ -1729,68 +1758,6 @@
     }
 
     // ============================================================
-    // Pengaturan poin & rank (modal)
-    // ============================================================
-    var btnEditRanks = document.getElementById('btn-edit-ranks');
-    if (btnEditRanks) btnEditRanks.addEventListener('click', function () {
-      var club = (SETTINGS && SETTINGS.club) || {};
-      document.getElementById('cfgWin').value = club.pointsWin != null ? club.pointsWin : 3;
-      document.getElementById('cfgLoss').value = club.pointsLoss != null ? club.pointsLoss : -2;
-      document.getElementById('cfgReg').checked = !!club.registrationOpen;
-      var rows = ((SETTINGS && SETTINGS.ranks) || []).map(function (rk) {
-        return '<div class="flex items-center gap-2">' +
-          '<span class="w-6 h-6 rounded bg-slate-600 text-white font-label-sm text-xs font-bold flex items-center justify-center shrink-0">' +
-          esc(rk.name) + '</span>' +
-          '<input class="w-16 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 rk-min" data-id="' + rk.id + '" type="number" min="0" value="' + (rk.minPoints != null ? rk.minPoints : 0) + '" />' +
-          '<span class="text-slate-400 text-xs">s/d</span>' +
-          '<input class="w-16 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 rk-max" data-id="' + rk.id + '" type="number" min="0" placeholder="∞" value="' + (rk.maxPoints != null ? rk.maxPoints : '') + '" />' +
-          '<span class="font-label-sm text-[10px] text-slate-500">Pts</span>' +
-          '<label class="ml-auto flex items-center gap-1 font-label-sm text-[10px] text-slate-500 whitespace-nowrap"><input class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 rk-active" data-id="' + rk.id + '" type="checkbox"' + (rk.isActive === false ? '' : ' checked') + ' />Aktif</label>' +
-          '</div>';
-      }).join('');
-      document.getElementById('rankRows').innerHTML = rows ||
-        '<p class="font-body-sm text-[11px] text-slate-400">Belum ada pengaturan rank.</p>';
-      openModal('modalRank');
-    });
-
-    var btnSaveRankCfg = document.getElementById('btnSaveRankCfg');
-    if (btnSaveRankCfg) btnSaveRankCfg.addEventListener('click', function () {
-      var win = parseInt(document.getElementById('cfgWin').value, 10);
-      var loss = parseInt(document.getElementById('cfgLoss').value, 10);
-      if (isNaN(win) || win < 0) return showAdminToast('Poin menang tidak valid');
-      if (isNaN(loss) || loss > 0) return showAdminToast('Poin kalah tidak valid (harus ≤ 0)');
-      btnSaveRankCfg.disabled = true;
-      api.patch('/settings', {
-        pointsWin: win,
-        pointsLoss: loss,
-        registrationOpen: document.getElementById('cfgReg').checked,
-      }).then(function () {
-        var mins = {}, maxs = {}, actives = {};
-        document.querySelectorAll('#rankRows .rk-min').forEach(function (i) { mins[i.getAttribute('data-id')] = i.value; });
-        document.querySelectorAll('#rankRows .rk-max').forEach(function (i) { maxs[i.getAttribute('data-id')] = i.value; });
-        document.querySelectorAll('#rankRows .rk-active').forEach(function (i) { actives[i.getAttribute('data-id')] = i.checked; });
-        var tasks = ((SETTINGS && SETTINGS.ranks) || []).map(function (rk) {
-          var min = parseInt(mins[rk.id], 10);
-          var maxRaw = maxs[rk.id];
-          var max = maxRaw === '' || maxRaw == null ? null : parseInt(maxRaw, 10);
-          if (isNaN(min)) return Promise.resolve();
-          return api.patch('/settings/ranks/' + rk.id, { minPoints: min, maxPoints: max, isActive: !!actives[rk.id] });
-        });
-        return Promise.all(tasks);
-      }).then(function () {
-        closeModal('modalRank');
-        showAdminToast('Pengaturan poin & rank diperbarui');
-        loadSettings();
-        loadMembers(true);
-        loadMembersCache();
-        updateCalc();
-      }).catch(function (e) {
-        showAdminToast(e.message || 'Gagal menyimpan pengaturan');
-        loadSettings();
-      }).then(function () { btnSaveRankCfg.disabled = false; });
-    });
-
-    // ============================================================
     // Jadwal latihan
     // ============================================================
     var btnSaveTraining = document.getElementById('btnSaveTraining');
@@ -1937,6 +1904,233 @@
           loadGalleryAdmin(true);
         }).catch(function (e) {
           showAdminToast(e.message || 'Gagal menghapus foto');
+        });
+      });
+    }
+
+    // ============================================================
+    // Manajemen toko
+    // ============================================================
+    function rp(n) { return 'Rp ' + PBUI.fmtNum(n); }
+
+    function productPriceLabel(p) {
+      if (p.minPrice === p.maxPrice) return rp(p.minPrice);
+      return rp(p.minPrice) + ' – ' + rp(p.maxPrice);
+    }
+
+    function productCover(p) {
+      if (p.imageUrl) {
+        return '<img alt="" class="h-12 w-12 rounded-lg object-cover border border-slate-200 shrink-0" src="' + esc(p.imageUrl) + '" />';
+      }
+      return '<span class="h-12 w-12 rounded-lg bg-slate-100 border border-slate-200 grid place-items-center text-slate-400 shrink-0"><span class="material-symbols-outlined text-[20px]">storefront</span></span>';
+    }
+
+    function loadProductsAdmin(reset) {
+      if (reset) PROD_PAGE = 1;
+      var box = document.getElementById('productAdminList');
+      if (!box) return;
+      if (reset) PBUI.setLoading(box, 'Memuat produk...');
+      var url = '/products/all?page=' + PROD_PAGE + '&limit=8' +
+        (PROD_STATUS !== 'ALL' ? '&published=' + (PROD_STATUS === 'PUBLISHED' ? 'true' : 'false') : '');
+      api.get(url).then(function (r) {
+        var items = (r && r.items) || [];
+        var pg = (r && r.pagination) || {};
+        PROD_TOTAL_PAGES = pg.totalPages || 1;
+        PROD_ROWS = {};
+        items.forEach(function (p) { PROD_ROWS[p.id] = p; });
+        var html = items.map(productAdminRow).join('');
+        if (reset) box.innerHTML = html;
+        else box.insertAdjacentHTML('beforeend', html);
+        if (reset && !items.length) PBUI.showEmpty(box, 'Belum ada produk', 'storefront');
+        toggleEl(document.getElementById('productAdminMore'), PROD_PAGE < PROD_TOTAL_PAGES);
+      }).catch(function (e) {
+        PBUI.showError(box, e && e.message, function () { loadProductsAdmin(true); });
+      });
+    }
+
+    function productAdminRow(p) {
+      var chip = p.isPublished
+        ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200">Terbit</span>'
+        : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200">Draf</span>';
+      var labels = (p.variants || []).map(function (v) { return v.label; }).join(', ');
+      return '<div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center gap-3">' +
+        productCover(p) +
+        '<div class="min-w-0 flex-1">' +
+        '<p class="font-body-sm text-xs font-bold text-slate-900 truncate">' + esc(p.name) + ' ' + chip + '</p>' +
+        '<p class="font-body-sm text-[11px] text-slate-600 truncate">' + esc(productPriceLabel(p)) + ' · ' + (p.variants || []).length + ' varian</p>' +
+        '<p class="font-body-sm text-[10px] text-slate-400 truncate">' + esc(labels || '-') + '</p>' +
+        '</div>' +
+        '<div class="flex items-center gap-1.5 shrink-0">' +
+        '<button class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-blue-600 hover:bg-blue-50 transition-colors" title="Ubah" type="button" onclick="openProductEdit(\'' + p.id + '\')"><span class="material-symbols-outlined text-[15px]">edit</span></button>' +
+        '<button class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-rose-600 hover:bg-rose-50 transition-colors" title="Hapus" type="button" onclick="deleteProduct(\'' + p.id + '\')"><span class="material-symbols-outlined text-[15px]">delete</span></button>' +
+        '</div></div>';
+    }
+
+    function addVariantRow(label, price) {
+      var box = document.getElementById('prodVariants');
+      if (!box) return;
+      var row = document.createElement('div');
+      row.className = 'prod-variant-row flex items-center gap-2';
+      row.innerHTML =
+        '<input class="prod-var-label flex-1 min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" maxlength="60" placeholder="Ukuran / varian" type="text" value="' + esc(label || '') + '" />' +
+        '<input class="prod-var-price w-28 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" min="0" step="1000" placeholder="Harga" type="number" value="' + (price != null ? price : '') + '" />' +
+        '<button class="w-8 h-8 rounded-lg text-rose-600 hover:bg-rose-50 grid place-items-center shrink-0" type="button" aria-label="Hapus varian" onclick="this.parentNode.remove()"><span class="material-symbols-outlined text-[18px]">close</span></button>';
+      box.appendChild(row);
+    }
+
+    function collectProductVariants() {
+      var rows = document.querySelectorAll('#prodVariants .prod-variant-row');
+      var items = [];
+      for (var i = 0; i < rows.length; i++) {
+        var label = rows[i].querySelector('.prod-var-label').value.trim();
+        var raw = rows[i].querySelector('.prod-var-price').value.trim();
+        if (!label && !raw) continue;
+        if (!label) throw new Error('Label varian wajib diisi');
+        if (raw === '') throw new Error('Harga varian wajib diisi');
+        var price = Number(raw);
+        if (!isFinite(price) || price < 0) throw new Error('Harga varian tidak valid');
+        items.push({ label: label, price: Math.round(price) });
+      }
+      if (!items.length) throw new Error('Minimal 1 varian');
+      return items;
+    }
+
+    function renderExistingProductImages(images) {
+      var box = document.getElementById('prodExistingImages');
+      if (!box) return;
+      box.innerHTML = '';
+      (images || []).forEach(function (img) {
+        var wrap = document.createElement('div');
+        wrap.className = 'relative';
+        wrap.innerHTML =
+          '<img alt="" class="h-16 w-16 rounded-lg object-cover border border-slate-200" src="' + esc(img.imageUrl) + '" />' +
+          '<button class="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-rose-600 text-white grid place-items-center shadow" type="button" aria-label="Hapus foto" onclick="removeExistingProductImage(\'' + img.id + '\', this)"><span class="material-symbols-outlined text-[13px]">close</span></button>';
+        box.appendChild(wrap);
+      });
+    }
+
+    function removeExistingProductImage(id, btn) {
+      if (PROD_REMOVE_IDS.indexOf(id) === -1) PROD_REMOVE_IDS.push(id);
+      if (btn && btn.parentNode) btn.parentNode.remove();
+    }
+
+    function resetProductForm() {
+      PROD_ID = null;
+      PROD_REMOVE_IDS = [];
+      setEl('prodModalTitle', 'Tambah Produk');
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodPublished').value = 'true';
+      document.getElementById('prodCover').value = '';
+      document.getElementById('prodImages').value = '';
+      document.getElementById('prodVariants').innerHTML = '';
+      addVariantRow('', '');
+      document.getElementById('prodCoverWrap').classList.add('hidden');
+      document.getElementById('prodExistingImages').innerHTML = '';
+      setEl('prodHint', 'Foto utama wajib dipilih untuk produk baru. Maks. 3MB per foto.');
+      openModal('modalProduct');
+    }
+
+    function openProductEdit(id) {
+      api.get('/products/' + id).then(function (p) {
+        PROD_ID = id;
+        PROD_REMOVE_IDS = [];
+        setEl('prodModalTitle', 'Ubah Produk');
+        document.getElementById('prodName').value = p.name || '';
+        document.getElementById('prodDesc').value = p.description || '';
+        document.getElementById('prodPublished').value = p.isPublished ? 'true' : 'false';
+        document.getElementById('prodCover').value = '';
+        document.getElementById('prodImages').value = '';
+        var box = document.getElementById('prodVariants');
+        box.innerHTML = '';
+        (p.variants || []).forEach(function (v) { addVariantRow(v.label, v.price); });
+        if (!(p.variants || []).length) addVariantRow('', '');
+        var coverWrap = document.getElementById('prodCoverWrap');
+        if (p.imageUrl) {
+          document.getElementById('prodCoverCurrent').src = p.imageUrl;
+          coverWrap.classList.remove('hidden');
+        } else {
+          coverWrap.classList.add('hidden');
+        }
+        renderExistingProductImages(p.images || []);
+        setEl('prodHint', 'Biarkan foto kosong jika tidak ingin menggantinya.');
+        openModal('modalProduct');
+      }).catch(function (e) {
+        showAdminToast(e.message || 'Gagal memuat produk');
+      });
+    }
+
+    var prodChips = document.querySelectorAll('#productFilterChips button');
+    prodChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        prodChips.forEach(function (c) {
+          c.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-label-sm text-xs font-bold';
+        });
+        chip.className = 'px-2.5 py-1 rounded-lg bg-blue-600 text-white font-label-sm text-xs font-bold';
+        PROD_STATUS = chip.getAttribute('data-st') || 'ALL';
+        loadProductsAdmin(true);
+      });
+    });
+
+    var productAdminMoreBtn = document.getElementById('productAdminMore');
+    if (productAdminMoreBtn) productAdminMoreBtn.addEventListener('click', function () {
+      PROD_PAGE++;
+      loadProductsAdmin(false);
+    });
+
+    var btnAddProduct = document.getElementById('btnAddProduct');
+    if (btnAddProduct) btnAddProduct.addEventListener('click', resetProductForm);
+
+    var btnAddVariant = document.getElementById('btnAddVariant');
+    if (btnAddVariant) btnAddVariant.addEventListener('click', function () { addVariantRow('', ''); });
+
+    var btnSaveProduct = document.getElementById('btnSaveProduct');
+    if (btnSaveProduct) btnSaveProduct.addEventListener('click', function () {
+      var name = (document.getElementById('prodName').value || '').trim();
+      if (name.length < 3) return showAdminToast('Nama produk minimal 3 karakter');
+      var variants;
+      try {
+        variants = collectProductVariants();
+      } catch (e) {
+        return showAdminToast(e.message);
+      }
+      var cover = document.getElementById('prodCover').files[0];
+      var isEdit = !!PROD_ID;
+      if (!isEdit && !cover) return showAdminToast('Pilih foto utama terlebih dahulu');
+      var images = document.getElementById('prodImages').files;
+      if (images.length > 5) return showAdminToast('Maksimal 5 foto tambahan');
+
+      var fd = new FormData();
+      fd.append('name', name);
+      fd.append('description', (document.getElementById('prodDesc').value || '').trim());
+      fd.append('variants', JSON.stringify(variants));
+      fd.append('isPublished', document.getElementById('prodPublished').value);
+      if (cover) fd.append('cover', cover);
+      for (var i = 0; i < images.length; i++) fd.append('images', images[i]);
+      if (isEdit && PROD_REMOVE_IDS.length) fd.append('removeImageIds', JSON.stringify(PROD_REMOVE_IDS));
+
+      btnSaveProduct.disabled = true;
+      var req = isEdit ? api.patch('/products/' + PROD_ID, fd) : api.post('/products', fd);
+      req.then(function () {
+        closeModal('modalProduct');
+        showAdminToast(isEdit ? 'Produk diperbarui' : 'Produk ditambahkan');
+        loadProductsAdmin(true);
+      }).catch(function (e) {
+        showAdminToast(e.message || 'Gagal menyimpan produk');
+      }).then(function () { btnSaveProduct.disabled = false; });
+    });
+
+    function deleteProduct(id) {
+      var p = PROD_ROWS[id];
+      PBUI.confirmDialog('Hapus produk "' + (p ? p.name : '') + '"? Tindakan ini tidak bisa dibatalkan.', {
+        confirmText: 'Ya, Hapus', danger: true,
+      }).then(function (ok) {
+        if (!ok) return;
+        api.del('/products/' + id).then(function () {
+          showAdminToast('Produk dihapus');
+          loadProductsAdmin(true);
+        }).catch(function (e) {
+          showAdminToast(e.message || 'Gagal menghapus produk');
         });
       });
     }

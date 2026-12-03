@@ -7,19 +7,21 @@ const assert = require('node:assert/strict');
 const {
   createMatchSchema,
   correctMatchSchema,
+  resetMatchesSchema,
 } = require('../../src/validators/match.validator');
+const { createMemberSchema } = require('../../src/validators/member.validator');
+const { updateSettingsSchema } = require('../../src/validators/setting.validator');
 const {
-  adjustPointsSchema,
-  createMemberSchema,
-} = require('../../src/validators/member.validator');
-const {
-  updateSettingsSchema,
-  updateRankSchema,
-} = require('../../src/validators/setting.validator');
+  leaderboardQuerySchema,
+} = require('../../src/validators/leaderboard.validator');
 const {
   createGallerySchema,
   listQuerySchema: galleryListQuerySchema,
 } = require('../../src/validators/gallery.validator');
+const {
+  createProductSchema,
+  updateProductSchema,
+} = require('../../src/validators/product.validator');
 
 const VALID_MATCH = {
   title: 'Laga Placement Kamis',
@@ -106,21 +108,32 @@ test('koreksi ke skor seri ditolak', () => {
   assert.equal(r.success, false);
 });
 
-// ---------- adjustPointsSchema ----------
+// ---------- resetMatchesSchema ----------
 
-test('penyesuaian poin: delta 0 ditolak, alasan wajib', () => {
+test('reset semua skor: wajib konfirmasi RESET', () => {
+  assert.equal(resetMatchesSchema.safeParse({ confirm: 'RESET' }).success, true);
+  assert.equal(resetMatchesSchema.safeParse({ confirm: 'reset' }).success, false);
+  assert.equal(resetMatchesSchema.safeParse({ confirm: 'HAPUS' }).success, false);
+  assert.equal(resetMatchesSchema.safeParse({}).success, false);
+});
+
+test('reset semua skor: catatan opsional maksimal 500 karakter', () => {
   assert.equal(
-    adjustPointsSchema.safeParse({ delta: 0, reason: 'Hadiah juara' }).success,
-    false
-  );
-  assert.equal(
-    adjustPointsSchema.safeParse({ delta: 5, reason: 'ab' }).success,
-    false
-  );
-  assert.equal(
-    adjustPointsSchema.safeParse({ delta: -3, reason: 'Koreksi admin' }).success,
+    resetMatchesSchema.safeParse({ confirm: 'RESET', reason: 'Reset akhir periode' }).success,
     true
   );
+  assert.equal(
+    resetMatchesSchema.safeParse({ confirm: 'RESET', reason: 'x'.repeat(501) }).success,
+    false
+  );
+});
+
+// ---------- leaderboardQuerySchema ----------
+
+test('leaderboard: sort hanya score|wins, poin legacy ditolak', () => {
+  assert.equal(leaderboardQuerySchema.safeParse({ sort: 'score' }).success, true);
+  assert.equal(leaderboardQuerySchema.safeParse({ sort: 'wins' }).success, true);
+  assert.equal(leaderboardQuerySchema.safeParse({ sort: 'points' }).success, false);
 });
 
 // ---------- createMemberSchema ----------
@@ -140,15 +153,20 @@ test('buat member: password minimal 8 & email wajib', () => {
     password: 'Password123',
   });
   assert.equal(ok.success, true);
-  assert.equal(ok.data.initialPoints, 0); // default
+  assert.equal(ok.data.initialPoints, undefined);
 });
 
 // ---------- updateSettingsSchema ----------
 
-test('aturan poin: poin kalah harus ≤ 0 dan poin menang ≤ 100', () => {
-  assert.equal(updateSettingsSchema.safeParse({ pointsLoss: 2 }).success, false);
-  assert.equal(updateSettingsSchema.safeParse({ pointsWin: 101 }).success, false);
-  assert.equal(updateSettingsSchema.safeParse({ pointsWin: 5, pointsLoss: -3 }).success, true);
+test('field poin legacy diabaikan (tidak lagi dikenal)', () => {
+  const r = updateSettingsSchema.safeParse({
+    pointsWin: 5,
+    pointsLoss: -3,
+    registrationOpen: true,
+  });
+  assert.equal(r.success, true);
+  assert.equal(r.data.pointsWin, undefined);
+  assert.equal(r.data.pointsLoss, undefined);
 });
 
 test('patch kosong ditolak (harus ada perubahan)', () => {
@@ -158,17 +176,6 @@ test('patch kosong ditolak (harus ada perubahan)', () => {
 test('registrationOpen boolean', () => {
   assert.equal(updateSettingsSchema.safeParse({ registrationOpen: true }).success, true);
   assert.equal(updateSettingsSchema.safeParse({ registrationOpen: 'yes' }).success, false);
-});
-
-// ---------- updateRankSchema ----------
-
-test('ubah rentang rank: maxPoints null = tanpa batas atas', () => {
-  const r = updateRankSchema.safeParse({ minPoints: 80, maxPoints: null });
-  assert.equal(r.success, true);
-});
-
-test('ubah rentang rank: patch kosong ditolak', () => {
-  assert.equal(updateRankSchema.safeParse({}).success, false);
 });
 
 // ---------- Jadwal latihan ----------
@@ -208,4 +215,79 @@ test('galeri: kategori tidak dikenal ditolak', () => {
 test('galeri: filter kategori pada query', () => {
   assert.equal(galleryListQuerySchema.safeParse({ category: 'MABAR' }).success, true);
   assert.equal(galleryListQuerySchema.safeParse({ category: 'NOPE' }).success, false);
+});
+
+// ---------- Produk toko ----------
+
+const VALID_PRODUCT = {
+  name: 'Jersey Training PB',
+  variants: [{ label: 'M', price: 150000 }],
+  imageUrl: 'https://example.com/jersey.jpg',
+};
+
+test('produk: produk valid diterima & default terbit', () => {
+  const r = createProductSchema.safeParse(VALID_PRODUCT);
+  assert.equal(r.success, true);
+  assert.equal(r.data.isPublished, true);
+});
+
+test('produk: varian berupa string JSON multipart diurai', () => {
+  const r = createProductSchema.safeParse({
+    name: 'Shuttlecock',
+    imageUrl: 'https://example.com/kok.jpg',
+    variants: JSON.stringify([{ label: '1 tube', price: 95000 }]),
+    isPublished: 'false',
+  });
+  assert.equal(r.success, true);
+  assert.equal(r.data.variants.length, 1);
+  assert.equal(r.data.variants[0].price, 95000);
+  assert.equal(r.data.isPublished, false);
+});
+
+test('produk: minimal 1 varian wajib', () => {
+  assert.equal(createProductSchema.safeParse({ ...VALID_PRODUCT, variants: [] }).success, false);
+});
+
+test('produk: label varian duplikat ditolak', () => {
+  const r = createProductSchema.safeParse({
+    ...VALID_PRODUCT,
+    variants: [
+      { label: 'M', price: 100000 },
+      { label: 'm', price: 120000 },
+    ],
+  });
+  assert.equal(r.success, false);
+});
+
+test('produk: harga varian harus bilangan bulat >= 0', () => {
+  assert.equal(
+    createProductSchema.safeParse({
+      ...VALID_PRODUCT,
+      variants: [{ label: 'M', price: -1 }],
+    }).success,
+    false
+  );
+  assert.equal(
+    createProductSchema.safeParse({
+      ...VALID_PRODUCT,
+      variants: [{ label: 'M', price: 1000.5 }],
+    }).success,
+    false
+  );
+});
+
+test('produk: nama minimal 3 karakter', () => {
+  assert.equal(
+    createProductSchema.safeParse({ ...VALID_PRODUCT, name: 'ab' }).success,
+    false
+  );
+});
+
+test('produk: patch kosong ditolak & removeImageIds diurai', () => {
+  assert.equal(updateProductSchema.safeParse({}).success, false);
+  const r = updateProductSchema.safeParse({
+    removeImageIds: JSON.stringify(['img-1', 'img-2']),
+  });
+  assert.equal(r.success, true);
+  assert.deepEqual(r.data.removeImageIds, ['img-1', 'img-2']);
 });

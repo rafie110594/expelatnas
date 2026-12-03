@@ -21,7 +21,7 @@ async function writeAudit(tx, { adminId, action, entity, entityId, before, after
   return tx.auditLog.create({
     data: {
       adminId,
-      action, // MATCH_COMPLETE | MATCH_CORRECT | POINT_ADJUST | MEMBER_CREATE ...
+      action, // MATCH_COMPLETE | MATCH_CORRECT | MEMBER_CREATE | SETTINGS_UPDATE ...
       entity,
       entityId: entityId || null,
       before: jsonSafe(before),

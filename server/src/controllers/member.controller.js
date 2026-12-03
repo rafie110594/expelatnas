@@ -40,15 +40,6 @@ async function update(req, res, next) {
   }
 }
 
-async function adjust(req, res, next) {
-  try {
-    const result = await memberService.adjustPoints(req.params.id, req.body, req.auth);
-    res.json({ success: true, message: 'Poin disesuaikan', data: result });
-  } catch (err) {
-    next(err);
-  }
-}
-
 async function myStats(req, res, next) {
   try {
     res.json({ success: true, data: await memberService.getMyStats(req.auth.id) });
@@ -76,4 +67,4 @@ async function myPhoto(req, res, next) {
   }
 }
 
-module.exports = { list, create, detail, update, adjust, myStats, myProfile, myPhoto };
+module.exports = { list, create, detail, update, myStats, myProfile, myPhoto };

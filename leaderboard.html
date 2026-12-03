@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a56db" />
-  <title>Ranking - PB EX PELATNAS</title>
+  <title>Klasmen - PB EX PELATNAS</title>
   <link rel="icon" href="assets/logo-round.png" type="image/png" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link href="https://fonts.gstatic.com" crossorigin rel="preconnect" />
@@ -37,13 +37,15 @@
         <img src="assets/logo-round.png" alt="Logo PB Ex Pelatnas" class="h-10 w-10 rounded-full shadow-lg shadow-blue-600/20" />
         <span class="leading-tight min-w-0">
           <span class="block font-display text-[15px] font-bold tracking-tight text-slate-900 truncate">PB EX PELATNAS</span>
-          <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Ranking Club</span>
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Klasmen Club</span>
         </span>
       </a>
       <nav class="hidden md:flex items-center gap-1 text-[12px] font-bold">
         <a href="index.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Home</a>
-        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full bg-orange-50 text-orange-700">Ranking</a>
+        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full bg-orange-50 text-orange-700">Klasmen</a>
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Ranking</a>
         <a href="events.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Event</a>
+        <a href="shop.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Shop</a>
       </nav>
       <div class="hidden md:flex items-center gap-2" id="authNav">
         <a href="member-login.html" class="px-3.5 py-2 rounded-full text-[12px] font-bold text-slate-600 hover:bg-slate-50 transition-colors">Masuk</a>
@@ -61,10 +63,16 @@
           <span class="material-symbols-outlined text-[20px]">home</span>Home
         </a>
         <a href="leaderboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-orange-50 text-orange-700">
-          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Ranking
+          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Klasmen
+        </a>
+        <a href="ranking.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">military_tech</span>Ranking
         </a>
         <a href="events.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
           <span class="material-symbols-outlined text-[20px]">event</span>Event
+        </a>
+        <a href="shop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>Shop
         </a>
       </nav>
       <div class="max-w-6xl mx-auto px-3 pb-3">
@@ -85,12 +93,13 @@
   <main class="flex-1">
     <section class="pb-hero text-white">
       <div class="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-14 md:pb-16">
-        <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-300">Klasemen resmi</p>
-        <h1 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-2">Ranking PB EX PELATNAS</h1>
-        <p class="mt-3 max-w-2xl text-[13px] md:text-[14px] leading-relaxed text-blue-100">Poin dihitung dari hasil pertandingan resmi. Menang +3, kalah -2. Posisi diperbarui otomatis setelah skor dicatat admin.</p>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-300">Klasmen resmi</p>
+        <h1 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-2">Klasmen PB EX PELATNAS</h1>
+        <p class="mt-3 max-w-2xl text-[13px] md:text-[14px] leading-relaxed text-blue-100">Podium dan peringkat klasmen dihitung dari jumlah kemenangan pertandingan resmi. Kemenangan terbanyak di atas; tie-break win rate, jumlah main, lalu nomor anggota. Butuh total skor? Buka menu Ranking.</p>
         <div class="mt-6 flex flex-wrap gap-2">
-          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-[11px] font-bold">Tie-break: kemenangan terbanyak</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-[11px] font-bold">Dasar: jumlah menang</span>
           <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-[11px] font-bold" id="totalPlayers">- anggota</span>
+          <a href="ranking.html" class="px-3 py-1.5 rounded-lg bg-orange-500/90 hover:bg-orange-500 text-white text-[11px] font-bold transition-colors">Lihat Ranking skor</a>
         </div>
       </div>
     </section>
@@ -103,47 +112,31 @@
             <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-slate-400">search</span>
             <input id="searchInput" type="search" placeholder="Cari nama, alias, atau nomor anggota..." class="w-full h-11 pl-11 pr-4 rounded-xl bg-slate-50 border border-slate-200 text-[13px] outline-none focus:border-blue-400 focus:bg-white transition-colors" />
           </label>
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="rankChips">
-            <button type="button" data-rank="" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold pb-btn text-white">Semua</button>
-            <button type="button" data-rank="D" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">D</button>
-            <button type="button" data-rank="C" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">C</button>
-            <button type="button" data-rank="B" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">B</button>
-            <button type="button" data-rank="B+" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">B+</button>
-            <button type="button" data-rank="A" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">A</button>
-            <button type="button" data-rank="NONE" class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Belum</button>
-          </div>
+          <span class="shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-emerald-50 text-emerald-700">Urut: Menang terbanyak</span>
         </div>
       </div>
     </section>
 
-    <!-- ===== GRAFIK RANKING ===== -->
+    <!-- ===== GRAFIK KLASMEN ===== -->
     <section class="max-w-6xl mx-auto px-4 pt-8">
       <div class="grid lg:grid-cols-[1.55fr_1fr] gap-4">
         <div class="pb-card-accent rounded-3xl border border-blue-100 bg-white p-5 md:p-6 shadow-sm">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Visual klasemen</p>
-              <h2 class="font-display text-xl font-bold mt-1">Grafik poin 10 besar</h2>
+              <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Visual klasmen</p>
+              <h2 class="font-display text-xl font-bold mt-1" id="chartTitle">Grafik menang 10 besar</h2>
             </div>
             <span class="pb-chip-orange px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider">Live</span>
           </div>
-          <div id="pointsChart" class="mt-5 space-y-3.5">
+          <div id="rankChart" class="mt-5 space-y-3.5">
             <div class="h-40 grid place-items-center"><div class="w-7 h-7 border-2 border-blue-200 border-t-orange-500 rounded-full animate-spin"></div></div>
           </div>
         </div>
 
         <div class="rounded-3xl border border-blue-100 bg-white p-5 md:p-6 shadow-sm">
-          <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-600">Distribusi</p>
-          <h2 class="font-display text-xl font-bold mt-1">Komposisi tier</h2>
-          <div class="mt-5 flex flex-col items-center gap-5 sm:flex-row lg:flex-col xl:flex-row">
-            <div class="pb-donut shrink-0" id="tierDonut">
-              <div class="pb-donut-center">
-                <span class="font-display text-2xl font-bold" id="tierTotal">0</span>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">anggota</span>
-              </div>
-            </div>
-            <div id="tierLegend" class="w-full space-y-2"></div>
-          </div>
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-emerald-600">Pemimpin klasmen</p>
+          <h2 class="font-display text-xl font-bold mt-1">Kemenangan terbanyak</h2>
+          <div id="leaders" class="mt-5 space-y-3"></div>
         </div>
       </div>
     </section>
@@ -156,15 +149,14 @@
       </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-4 pb-8">
+    <section class="max-w-6xl mx-auto px-4 pb-16">
       <div class="rounded-3xl border border-blue-100 bg-white overflow-hidden shadow-sm">
-        <div class="grid grid-cols-[44px_1fr_52px_64px] md:grid-cols-[56px_1fr_90px_70px_70px_90px] gap-2 px-4 py-3 bg-blue-50/70 border-b border-blue-100 text-[10px] font-extrabold uppercase tracking-widest text-blue-700">
+        <div class="grid grid-cols-[44px_1fr_52px_64px] md:grid-cols-[56px_1fr_90px_70px_90px] gap-2 px-4 py-3 bg-blue-50/70 border-b border-blue-100 text-[10px] font-extrabold uppercase tracking-widest text-blue-700">
           <span class="text-center">#</span>
           <span>Anggota</span>
-          <span class="hidden md:block text-center">Menang</span>
+          <span class="hidden md:block text-center">Main</span>
           <span class="hidden md:block text-center">Kalah</span>
-          <span class="hidden md:block text-center">Rank</span>
-          <span class="text-right">Poin</span>
+          <span class="text-right">Menang</span>
         </div>
         <div id="boardList">
           <div class="h-72 grid place-items-center"><div class="w-8 h-8 border-2 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div></div>
@@ -178,24 +170,6 @@
         </div>
       </div>
     </section>
-
-    <section class="max-w-6xl mx-auto px-4 pb-16">
-      <div class="rounded-3xl border border-blue-100 bg-white p-5 md:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Sistem penilaian</p>
-            <h2 class="font-display text-xl md:text-2xl font-bold mt-1">Rentang tier ranking</h2>
-          </div>
-          <p class="text-[11px] text-slate-500">Rank dihitung otomatis dari poin saat ini.</p>
-        </div>
-        <div id="rankTiers" class="mt-5 grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
-        <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-semibold">
-          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700">Menang: +3 poin</span>
-          <span class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700">Kalah: -2 poin</span>
-          <span class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700">Koreksi skor otomatis menyesuaikan poin</span>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="border-t border-blue-100 bg-white">
@@ -204,10 +178,10 @@
         <img src="assets/logo-round.png" alt="" class="h-8 w-8 rounded-full" />
         <div>
           <p class="font-display text-[13px] font-bold">PB EX PELATNAS</p>
-          <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Ranking Club</p>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Klasmen Club</p>
         </div>
       </div>
-      <p class="text-[11px] text-slate-400">Klasemen bersifat publik. Data pribadi tidak ditampilkan.</p>
+      <p class="text-[11px] text-slate-400">Klasmen bersifat publik. Data pribadi tidak ditampilkan.</p>
     </div>
   </footer>
 
@@ -217,16 +191,7 @@
       var esc = PBUI.escapeHtml;
       var PER_PAGE = 10;
       var allItems = [];
-      var state = { page: 1, search: '', rank: '' };
-
-      var RANK_STYLE = {
-        A: { chip: 'bg-[#021c97] text-white', soft: 'bg-[#eef1ff] border-[#c7d2ff]', text: 'text-[#021c97]', solid: 'bg-[#021c97]' },
-        'B+': { chip: 'bg-[#1231b8] text-white', soft: 'bg-[#eef1ff] border-[#c7d2ff]', text: 'text-[#1231b8]', solid: 'bg-[#1231b8]' },
-        B: { chip: 'bg-[#fc6703] text-white', soft: 'bg-[#fff2e6] border-[#ffd0ab]', text: 'text-[#d15200]', solid: 'bg-[#fc6703]' },
-        C: { chip: 'bg-[#ff9a4d] text-white', soft: 'bg-[#fff6ef] border-[#ffe0c7]', text: 'text-[#c2410c]', solid: 'bg-[#ff9a4d]' },
-        D: { chip: 'bg-slate-500 text-white', soft: 'bg-slate-50 border-slate-200', text: 'text-slate-700', solid: 'bg-slate-500' }
-      };
-      var TIER_DESC = { A: 'Juara', 'B+': 'Elite', B: 'Kompetitif', C: 'Berkembang', D: 'Pemula' };
+      var state = { page: 1, search: '' };
 
       function initials(name) {
         var parts = String(name || '?').trim().split(/\s+/);
@@ -243,12 +208,6 @@
         return '<span class="' + size + ' rounded-full bg-blue-100 text-blue-700 grid place-items-center font-bold shrink-0">' + esc(initials(m && m.fullName)) + '</span>';
       }
       function displayName(m) { return (m.alias || m.fullName || '-'); }
-      function rankBadge(rank) {
-        if (!rank) return '<span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-bold">Belum</span>';
-        var st = RANK_STYLE[rank.name] || RANK_STYLE.D;
-        return '<span class="inline-block px-2 py-0.5 rounded text-[10px] font-extrabold ' + st.chip + '">' + esc(rank.name) + '</span>';
-      }
-
       function renderAuthNav(user) {
         PBUI.renderMobileAuth(user);
         var el = document.getElementById('authNav');
@@ -267,24 +226,22 @@
       function loadMyPosition() {
         api.get('/leaderboard/me').then(function (data) {
           var box = document.getElementById('myPosition');
-          if (!box || !data) return;
-          var m = data.member;
-          var st = (m.rank && RANK_STYLE[m.rank.name]) || RANK_STYLE.D;
-          box.innerHTML = '<div class="mb-3 flex items-center gap-3 rounded-2xl border border-blue-200 bg-blue-50/90 p-3.5">' +
-            '<span class="h-11 w-11 rounded-xl grid place-items-center bg-blue-600 text-white font-display text-[14px] font-bold">#' + data.position + '</span>' +
+          if (!box || !data || !data.wins) return;
+          var m = data.wins.member;
+          box.innerHTML = '<div class="mb-3 flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-3.5">' +
             avatar(m, 'h-10 w-10 text-[12px]') +
-            '<div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-widest text-blue-600">Posisi kamu</p>' +
-            '<p class="text-[13px] font-bold truncate">' + esc(displayName(m)) + ' <span class="text-slate-400 font-medium">dari ' + data.totalParticipants + ' anggota</span></p></div>' +
-            '<div class="text-right"><p class="font-display text-[18px] font-bold text-blue-700">' + PBUI.fmtNum(m.currentPoints) + '</p><p class="text-[10px] font-bold ' + st.text + '">' + esc(m.rank ? m.rank.name : '-') + '</p></div>' +
-            '</div>';
+            '<div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-600">Posisi klasmen kamu</p>' +
+            '<p class="text-[13px] font-bold truncate">' + esc(displayName(m)) + ' <span class="text-slate-400 font-medium">dari ' + data.wins.totalParticipants + ' anggota</span></p></div>' +
+            '<div class="flex gap-2">' +
+            '<div class="rounded-xl bg-white border border-emerald-200 px-3 py-2 text-right"><p class="text-[9px] font-extrabold uppercase tracking-widest text-emerald-600">Menang</p><p class="font-display text-[15px] font-bold text-emerald-700">#' + data.wins.position + ' &middot; ' + PBUI.fmtNum(data.wins.member.wins) + '</p></div>' +
+            '<div class="rounded-xl bg-white border border-blue-200 px-3 py-2 text-right"><p class="text-[9px] font-extrabold uppercase tracking-widest text-blue-500">Win rate</p><p class="font-display text-[15px] font-bold text-blue-700">' + (data.wins.member.winRate != null ? data.wins.member.winRate : 0) + '%</p></div>' +
+            '</div></div>';
         }).catch(function () {});
       }
 
       function filtered() {
         var s = state.search.toLowerCase();
         return allItems.filter(function (m) {
-          if (state.rank === 'NONE' && m.rank) return false;
-          if (state.rank && state.rank !== 'NONE' && (!m.rank || m.rank.name !== state.rank)) return false;
           if (!s) return true;
           return String(m.fullName || '').toLowerCase().indexOf(s) !== -1 ||
             String(m.alias || '').toLowerCase().indexOf(s) !== -1 ||
@@ -296,14 +253,14 @@
         var box = document.getElementById('podium');
         var top = items.slice(0, 3);
         if (!top.length) {
-          PBUI.showEmpty(box, 'Belum ada anggota di klasemen', 'leaderboard');
+          PBUI.showEmpty(box, 'Belum ada anggota di klasmen', 'leaderboard');
           return;
         }
         var order = [1, 0, 2];
         var styles = [
-          { ring: 'ring-amber-300', bg: 'from-amber-50 to-white', badge: 'bg-amber-100 text-amber-800', label: 'Juara 1' },
-          { ring: 'ring-slate-300', bg: 'from-slate-50 to-white', badge: 'bg-slate-100 text-slate-700', label: 'Peringkat 2' },
-          { ring: 'ring-orange-300', bg: 'from-orange-50 to-white', badge: 'bg-orange-100 text-orange-800', label: 'Peringkat 3' }
+          { bg: 'from-amber-50 to-white', badge: 'bg-amber-100 text-amber-800', label: 'Juara 1' },
+          { bg: 'from-slate-50 to-white', badge: 'bg-slate-100 text-slate-700', label: 'Peringkat 2' },
+          { bg: 'from-orange-50 to-white', badge: 'bg-orange-100 text-orange-800', label: 'Peringkat 3' }
         ];
         box.innerHTML = order.map(function (idx) {
           var m = top[idx];
@@ -315,8 +272,10 @@
             '<div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-widest ' + s.badge.split(' ')[1] + '">' + s.label + '</p>' +
             '<p class="text-[14px] font-bold truncate">' + esc(displayName(m)) + '</p>' +
             '<p class="text-[11px] text-slate-400 truncate">' + esc(m.memberNumber || '-') + '</p></div></div>' +
-            '<div class="mt-4 flex items-end justify-between"><div><p class="font-display text-2xl font-bold text-slate-900">' + PBUI.fmtNum(m.currentPoints) + ' <span class="text-[11px] font-semibold text-slate-400">pts</span></p>' +
-            '<p class="text-[10px] font-semibold text-slate-500 mt-0.5">' + m.wins + ' menang / ' + m.losses + ' kalah</p></div>' + rankBadge(m.rank) + '</div>' +
+            '<div class="mt-4 flex items-end justify-between"><div><p class="font-display text-2xl font-bold text-slate-900">' +
+            PBUI.fmtNum(m.wins) + ' <span class="text-[11px] font-semibold text-slate-400">menang</span></p>' +
+            '<p class="text-[10px] font-semibold text-slate-500 mt-0.5">' + m.matchesPlayed + ' main &middot; ' + (m.winRate != null ? m.winRate : 0) + '% win rate</p></div>' +
+            '<span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Klasmen</span></div>' +
             '</article>';
         }).join('');
       }
@@ -333,14 +292,13 @@
           PBUI.showEmpty(box, 'Tidak ada anggota yang cocok', 'search_off');
         } else {
           box.innerHTML = pageItems.map(function (m, i) {
-            var pos = start + i + 1;
-            return '<div class="grid grid-cols-[44px_1fr_52px_64px] md:grid-cols-[56px_1fr_90px_70px_70px_90px] gap-2 items-center px-4 py-3 border-b border-slate-100 last:border-0 hover:bg-blue-50/40 transition-colors">' +
+            var pos = m.position || start + i + 1;
+            return '<div class="grid grid-cols-[44px_1fr_52px_64px] md:grid-cols-[56px_1fr_90px_70px_90px] gap-2 items-center px-4 py-3 border-b border-slate-100 last:border-0 hover:bg-blue-50/40 transition-colors">' +
               '<span class="text-center font-display text-[13px] font-bold ' + (pos <= 3 ? 'text-blue-700' : 'text-slate-400') + '">' + pos + '</span>' +
               '<div class="flex items-center gap-2.5 min-w-0">' + avatar(m, 'h-9 w-9 text-[11px]') + '<div class="min-w-0"><p class="text-[12px] font-bold truncate">' + esc(displayName(m)) + '</p><p class="text-[10px] text-slate-400 truncate">' + esc(m.memberNumber || '-') + (m.alias && m.fullName ? ' &middot; ' + esc(m.fullName) : '') + '</p></div></div>' +
-              '<span class="hidden md:block text-center text-[12px] font-bold text-emerald-600">' + m.wins + '</span>' +
+              '<span class="hidden md:block text-center text-[12px] font-bold text-slate-600">' + m.matchesPlayed + '</span>' +
               '<span class="hidden md:block text-center text-[12px] font-semibold text-rose-500">' + m.losses + '</span>' +
-              '<span class="hidden md:block text-center">' + rankBadge(m.rank) + '</span>' +
-              '<span class="text-right font-display text-[15px] font-bold text-slate-900">' + PBUI.fmtNum(m.currentPoints) + '</span>' +
+              '<span class="text-right font-display text-[15px] font-bold text-emerald-700">' + PBUI.fmtNum(m.wins) + '</span>' +
               '</div>';
           }).join('');
         }
@@ -352,121 +310,73 @@
         document.getElementById('nextPage').disabled = state.page >= totalPages;
       }
 
-      function renderRanks(ranks) {
-        var box = document.getElementById('rankTiers');
-        box.innerHTML = ranks.map(function (r) {
-          var st = RANK_STYLE[r.name] || RANK_STYLE.D;
-          var range = r.maxPoints == null ? '>= ' + r.minPoints + ' Pts' : r.minPoints + ' - ' + r.maxPoints + ' Pts';
-          return '<div class="rounded-xl border p-3 ' + st.soft + '">' +
-            '<div class="flex items-center justify-between"><span class="h-8 w-8 rounded-lg grid place-items-center font-display font-bold text-[13px] ' + st.chip + '">' + esc(r.name) + '</span>' +
-            '<span class="text-[9px] font-extrabold uppercase tracking-widest ' + st.text + '">' + esc(TIER_DESC[r.name] || 'Tier') + '</span></div>' +
-            '<p class="mt-3 font-display text-[13px] font-bold">' + esc(range) + '</p></div>';
-        }).join('');
-      }
+      function renderLeaders(items) {
+        var box = document.getElementById('leaders');
+        if (!items.length) {
+          PBUI.showEmpty(box, 'Belum ada anggota di klasmen', 'leaderboard');
+          return;
+        }
+        var winLeader = items.slice().sort(function (a, b) {
+          return b.wins - a.wins || b.winRate - a.winRate;
+        })[0];
 
-      var CHART_COLORS = {
-        A: '#021c97',
-        'B+': '#1f43c9',
-        B: '#fc6703',
-        C: '#ff9a4d',
-        D: '#94a3b8',
-        NONE: '#cbd5e1'
-      };
-      var TIER_ORDER = ['A', 'B+', 'B', 'C', 'D', 'NONE'];
+        function leaderCard(m, label, value, color) {
+          return '<div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">' +
+            avatar(m, 'h-10 w-10 text-[12px]') +
+            '<div class="min-w-0 flex-1"><p class="text-[9px] font-extrabold uppercase tracking-widest ' + color + '">' + label + '</p>' +
+            '<p class="text-[12px] font-bold truncate">' + esc(displayName(m)) + '</p></div>' +
+            '<p class="font-display text-[16px] font-bold ' + color + '">' + value + '</p></div>';
+        }
+
+        box.innerHTML =
+          leaderCard(winLeader, 'Juara Menang', PBUI.fmtNum(winLeader.wins) + ' menang', 'text-emerald-700') +
+          leaderCard(winLeader, 'Win rate', (winLeader.winRate != null ? winLeader.winRate : 0) + '%', 'text-blue-700');
+      }
 
       function renderCharts(items) {
         var top = items.slice(0, 10);
-        var maxPts = 1;
-        top.forEach(function (m) { maxPts = Math.max(maxPts, Math.max(0, m.currentPoints || 0)); });
+        var maxValue = 1;
+        top.forEach(function (m) { maxValue = Math.max(maxValue, Math.max(0, Number(m.wins) || 0)); });
 
-        var box = document.getElementById('pointsChart');
+        var box = document.getElementById('rankChart');
         if (!top.length) {
-          PBUI.showEmpty(box, 'Belum ada data poin untuk digrafikkan', 'bar_chart');
+          PBUI.showEmpty(box, 'Belum ada data untuk digrafikkan', 'bar_chart');
         } else {
           box.innerHTML = top.map(function (m, i) {
-            var pts = Math.max(0, m.currentPoints || 0);
-            var pct = Math.max(2, Math.round((pts / maxPts) * 100));
+            var value = Math.max(0, Number(m.wins) || 0);
+            var pct = Math.max(2, Math.round((value / maxValue) * 100));
             return '<div class="pb-bar-row">' +
               '<div class="flex items-center gap-2.5 mb-1.5">' +
               '<span class="w-5 text-center font-display text-[11px] font-bold text-slate-400">' + (i + 1) + '</span>' +
               '<div class="min-w-0 flex-1"><p class="text-[12px] font-bold truncate">' + esc(displayName(m)) + '</p></div>' +
-              '<span class="text-[10px] font-extrabold text-slate-400">' + esc(m.rank ? m.rank.name : '-') + '</span>' +
-              '<span class="w-12 text-right font-display text-[13px] font-bold text-slate-900">' + PBUI.fmtNum(m.currentPoints) + '</span>' +
+              '<span class="text-[10px] font-extrabold text-slate-400">' + (m.winRate != null ? m.winRate : 0) + '%</span>' +
+              '<span class="w-12 text-right font-display text-[13px] font-bold text-slate-900">' + PBUI.fmtNum(value) + '</span>' +
               '</div>' +
               '<div class="pl-7"><div class="pb-bar-track"><div class="pb-bar-fill" style="width:' + pct + '%"></div></div></div>' +
               '</div>';
           }).join('');
         }
-
-        var total = items.length;
-        var counts = {};
-        items.forEach(function (m) {
-          var key = m.rank ? m.rank.name : 'NONE';
-          counts[key] = (counts[key] || 0) + 1;
-        });
-
-        document.getElementById('tierTotal').textContent = total;
-        var legend = TIER_ORDER.filter(function (k) { return counts[k]; }).map(function (k) {
-          var pct = total ? Math.round((counts[k] / total) * 100) : 0;
-          var label = k === 'NONE' ? 'Belum ber-rank' : 'Tier ' + k + (TIER_DESC[k] ? ' · ' + TIER_DESC[k] : '');
-          return '<div class="flex items-center gap-2.5">' +
-            '<span class="pb-legend-dot" style="background:' + CHART_COLORS[k] + '"></span>' +
-            '<span class="flex-1 text-[11px] font-semibold text-slate-600">' + esc(label) + '</span>' +
-            '<span class="text-[11px] font-bold text-slate-900">' + counts[k] + '</span>' +
-            '<span class="w-10 text-right text-[10px] font-semibold text-slate-400">' + pct + '%</span>' +
-            '</div>';
-        }).join('');
-        document.getElementById('tierLegend').innerHTML = legend || '<p class="text-[11px] text-slate-400">Belum ada anggota.</p>';
-
-        var donut = document.getElementById('tierDonut');
-        if (!total) {
-          donut.style.background = 'conic-gradient(#e2e8f0 0 100%)';
-          return;
-        }
-        var acc = 0;
-        var stops = [];
-        TIER_ORDER.forEach(function (k) {
-          if (!counts[k]) return;
-          var start = acc;
-          acc += (counts[k] / total) * 100;
-          stops.push(CHART_COLORS[k] + ' ' + start.toFixed(2) + '% ' + acc.toFixed(2) + '%');
-        });
-        donut.style.background = 'conic-gradient(' + stops.join(',') + ')';
       }
 
       function load() {
-        api.get('/leaderboard?limit=100').then(function (data) {
+        api.get('/leaderboard?sort=wins&limit=100').then(function (data) {
           allItems = (data && data.items) || [];
           document.getElementById('totalPlayers').textContent = allItems.length + ' anggota';
           renderPodium(allItems);
           renderBoard();
           renderCharts(allItems);
+          renderLeaders(allItems);
         }).catch(function (e) {
           PBUI.showError(document.getElementById('boardList'), e && e.message, load);
           PBUI.showError(document.getElementById('podium'), e && e.message);
-          PBUI.showError(document.getElementById('pointsChart'), e && e.message, load);
+          PBUI.showError(document.getElementById('rankChart'), e && e.message, load);
+          PBUI.showError(document.getElementById('leaders'), e && e.message, load);
         });
       }
-
-      api.get('/settings').then(function (data) {
-        renderRanks((data && data.ranks) || []);
-      }).catch(function () {});
 
       document.getElementById('searchInput').addEventListener('input', function (e) {
         state.search = e.target.value.trim();
         state.page = 1;
-        renderBoard();
-      });
-
-      document.getElementById('rankChips').addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-rank]');
-        if (!btn) return;
-        state.rank = btn.getAttribute('data-rank');
-        state.page = 1;
-        Array.prototype.forEach.call(this.querySelectorAll('button'), function (b) {
-          b.className = 'shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
-        });
-        btn.className = 'shrink-0 px-3 py-2 rounded-xl text-[11px] font-bold pb-btn text-white';
         renderBoard();
       });
 
@@ -481,5 +391,6 @@
       load();
     })();
   </script>
+  <script src="assets/whatsapp-fab.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // ============================================================
 // Route anggota — /api/members/*
-//   ADMIN  : daftar, detail, buat, ubah, penyesuaian poin
+//   ADMIN  : daftar, detail, buat, ubah
 //   MEMBER : profil sendiri, statistik sendiri
 // ============================================================
 const router = require('express').Router();
@@ -13,7 +13,6 @@ const {
   listQuerySchema,
   createMemberSchema,
   updateMemberSchema,
-  adjustPointsSchema,
   myProfileSchema,
 } = require('../validators/member.validator');
 
@@ -30,19 +29,16 @@ router.patch('/me/profile', requireAuth, validate(myProfileSchema), controller.m
 router.post('/me/photo', requireAuth, upload.single('photo'), controller.myPhoto);
 
 // --- Rute admin ---
-// GET /api/members — daftar anggota (search + filter rank + paginasi)
+// GET /api/members — daftar anggota (search + paginasi)
 router.get('/', ...adminOnly, validate(listQuerySchema, 'query'), controller.list);
 
 // POST /api/members — buat anggota baru
 router.post('/', ...adminOnly, validate(createMemberSchema), controller.create);
 
-// GET /api/members/:id — detail anggota + ledger poin
+// GET /api/members/:id — detail anggota + statistik
 router.get('/:id', ...adminOnly, controller.detail);
 
 // PATCH /api/members/:id — ubah data/status anggota
 router.patch('/:id', ...adminOnly, validate(updateMemberSchema), controller.update);
-
-// POST /api/members/:id/points — penyesuaian poin manual (audit)
-router.post('/:id/points', ...adminOnly, validate(adjustPointsSchema), controller.adjust);
 
 module.exports = router;

@@ -145,10 +145,28 @@ test('member melihat profil sendiri → 200', async () => {
 test('leaderboard & settings publik tanpa token → 200', async () => {
   const lb = await request(app).get('/api/leaderboard?limit=3').expect(200);
   assert.ok(Array.isArray(lb.body.data.items));
+  assert.equal(lb.body.data.sort, 'score'); // default ranking = akumulasi skor
+  if (lb.body.data.items.length) {
+    const item = lb.body.data.items[0];
+    assert.equal(typeof item.wins, 'number');
+    assert.equal(typeof item.matchesPlayed, 'number');
+    assert.equal(typeof item.winRate, 'number');
+    assert.equal(typeof item.totalScore, 'number');
+  }
+
+  const wins = await request(app).get('/api/leaderboard?sort=wins&limit=3').expect(200);
+  assert.equal(wins.body.data.sort, 'wins');
+
+  const score = await request(app).get('/api/leaderboard?sort=score&limit=3').expect(200);
+  assert.equal(score.body.data.sort, 'score');
+
+  await request(app).get('/api/leaderboard?sort=points').expect(400);
 
   const st = await request(app).get('/api/settings').expect(200);
   assert.ok(st.body.data.club);
-  assert.ok(Array.isArray(st.body.data.ranks));
+  assert.equal(typeof st.body.data.stats.members, 'number');
+  assert.equal(st.body.data.club.pointsWin, undefined);
+  assert.equal(st.body.data.ranks, undefined);
 });
 
 // ---------- Refresh token: rotasi & pencabutan ----------

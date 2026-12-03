@@ -62,7 +62,7 @@ token secara otomatis (single-flight) ketika menerima `401`.
 | POST | `/api/auth/register` | publik terbuka | Hanya bila `club.registrationOpen = true`; rate limit 10 / jam |
 | POST | `/api/auth/refresh` | cookie | Rotasi refresh token → access token baru |
 | POST | `/api/auth/logout` | cookie | Mencabut refresh token |
-| GET | `/api/auth/me` | login | Profil user lengkap (termasuk `profile.rank`) |
+| GET | `/api/auth/me` | login | Profil user lengkap dengan `profile` (tanpa tier/rank/poin) |
 | PATCH | `/api/auth/password` | login | Ganti sandi: `{ currentPassword, newPassword }` |
 
 Login / register / refresh merespons:
@@ -77,14 +77,13 @@ Login / register / refresh merespons:
 
 | Method | Path | Auth | Keterangan |
 |---|---|---|---|
-| GET | `/api/members/me/stats` | login | Statistik sendiri: `totalMatches, wins, losses, winRate, currentStreak, pointsThisMonth, trend[], rank` |
-| PATCH | `/api/members/me/profile` | login | Edit profil sendiri (tanpa poin/status/nomor) |
+| GET | `/api/members/me/stats` | login | Statistik sendiri: `totalScore, matchesPlayed, wins, losses, winRate, recentForm[], currentStreak` |
+| PATCH | `/api/members/me/profile` | login | Edit profil sendiri (tanpa status/nomor) |
 | POST | `/api/members/me/photo` | login | Multipart field `photo` — foto profil |
-| GET | `/api/members` | ADMIN | Query: `search, rank (D\|C\|B\|A\|NONE), status (ACTIVE\|INACTIVE), page, limit` |
-| POST | `/api/members` | ADMIN | `{ fullName, email, password, initialPoints?, gender?, birthDate?, phone? }` |
-| GET | `/api/members/:id` | ADMIN | Detail member + ledger poin |
-| PATCH | `/api/members/:id` | ADMIN | `{ fullName?, status?, gender?, birthDate?, phone? }` — nullish |
-| POST | `/api/members/:id/points` | ADMIN | `{ delta, reason }` — penyesuaian manual (tercatat di ledger, `delta ≠ 0`) |
+| GET | `/api/members` | ADMIN | Query: `search, status (ACTIVE\|INACTIVE), page, limit` |
+| POST | `/api/members` | ADMIN | `{ fullName, email, password, alias?, gender?, birthDate?, phone? }` |
+| GET | `/api/members/:id` | ADMIN | Detail member + statistik |
+| PATCH | `/api/members/:id` | ADMIN | `{ fullName?, alias?, status?, gender?, birthDate?, phone? }` — nullish |
 
 Item daftar member:
 
@@ -92,8 +91,9 @@ Item daftar member:
 {
   "id": "…", "memberNumber": "PB-0004", "fullName": "…", "email": "…",
   "phone": "…", "gender": "LAKI_LAKI", "birthDate": "1996-10-20T00:00:00.000Z",
-  "status": "ACTIVE", "currentPoints": 68,
-  "rank": { "id": "…", "name": "B", "minPoints": 50, "maxPoints": 79, "order": 3, "isActive": true }
+  "status": "ACTIVE",
+  "matchesPlayed": 12, "wins": 8, "losses": 4,
+  "winRate": 66.7, "recentForm": ["W", "L", "W"], "currentStreak": { "type": "win", "count": 2 }
 }
 ```
 
@@ -103,11 +103,11 @@ Item daftar member:
 
 | Method | Path | Auth | Keterangan |
 |---|---|---|---|
-| GET | `/api/matches/me` | login | Riwayat sendiri: `page, limit`; item menyertakan `myTeam, isWin, partners, opponents, isCorrected` |
+| GET | `/api/matches/me` | login | Riwayat sendiri: `page, limit`; item menyertakan `myScore, opponentScore, myTeam, isWin, partners, opponents, isCorrected` |
 | GET | `/api/matches` | ADMIN | Query: `page, limit, search, status (DRAFT\|COMPLETED\|CANCELLED)` |
-| POST | `/api/matches` | ADMIN | Catat hasil → poin langsung diterapkan |
-| GET | `/api/matches/:id` | ADMIN | Detail + peserta + transaksi poin |
-| PATCH | `/api/matches/:id/correct` | ADMIN | Koreksi skor (reversal + terapkan ulang) |
+| POST | `/api/matches` | ADMIN | Catat hasil pertandingan |
+| GET | `/api/matches/:id` | ADMIN | Detail + peserta |
+| PATCH | `/api/matches/:id/correct` | ADMIN | Koreksi skor → rekor & ranking dihitung ulang |
 
 Buat pertandingan (skor adalah sepasang angka tim; seri ditolak; pemain tidak
 boleh di dua tim):
@@ -126,8 +126,8 @@ POST /api/matches
 ```
 
 Koreksi (wajib alasan ≥5 karakter; skor asli tersimpan di
-`originalTeamAScore/originalTeamBScore`; poin lama dibalik via transaksi
-`REVERSAL`):
+`originalTeamAScore/originalTeamBScore`; Klasmen & Ranking otomatis mengikuti
+skor baru):
 
 ```json
 PATCH /api/matches/:id/correct
@@ -141,7 +141,7 @@ Item match (admin):
   "id": "…", "title": "…", "matchType": "DOUBLES", "status": "COMPLETED",
   "teamAScore": 21, "teamBScore": 15, "winnerSide": "A",
   "originalTeamAScore": null, "originalTeamBScore": null, "correctionReason": null,
-  "isCorrected": false, "pointsApplied": true,
+  "isCorrected": false,
   "teams": { "A": [ { "id": "…", "fullName": "…", "memberNumber": "PB-0001" } ], "B": [ ] },
   "recordedBy": "Head Official", "completedAt": "…"
 }
@@ -153,10 +153,14 @@ Item match (admin):
 
 | Method | Path | Auth | Keterangan |
 |---|---|---|---|
-| GET | `/api/leaderboard` | publik | Query: `search, rank (D\|C\|B\|B+\|A\|NONE), page, limit`; pencarian juga mencakup alias; posisi global dihitung sebelum paginasi; hanya member `ACTIVE`; field aman publik (`position, memberNumber, fullName, alias, photoUrl, currentPoints, rank, wins, losses, matchesPlayed`) |
-| GET | `/api/leaderboard/me` | login | Posisi sendiri: `{ position, totalParticipants, tieBreak, member }` |
+| GET | `/api/leaderboard` | publik | Query: `sort=score\|wins`, `search, page, limit`; default `score`; posisi global sebelum paginasi; hanya member `ACTIVE`; field aman publik (`position, scorePosition, winPosition, memberNumber, fullName, alias, gender, photoUrl, totalScore, matchesPlayed, wins, losses, winRate, recentForm, currentStreak`) |
+| GET | `/api/leaderboard/me` | login | Posisi sendiri: `{ score: { position, totalParticipants, member }, wins: { position, totalParticipants, member } }` |
 
-Tie-break konsisten: poin → jumlah menang → senioritas → nomor member.
+**Ranking skor** (`sort=score`, default): `totalScore` desc → `wins` desc →
+nomor member. `totalScore` adalah akumulasi skor tim anggota pada setiap laga
+`COMPLETED` (menang maupun kalah), contoh main 21 lalu 17 = 38.
+**Klasmen menang** (`sort=wins`): `wins` desc → win rate → jumlah main → nomor
+member. Seri/skor kosong menambah `matchesPlayed` tanpa menambah menang/kalah.
 
 ---
 
@@ -164,15 +168,12 @@ Tie-break konsisten: poin → jumlah menang → senioritas → nomor member.
 
 | Method | Path | Auth | Keterangan |
 |---|---|---|---|
-| GET | `/api/settings` | publik | `{ club, ranks, stats }` — `stats: { members, matches, events }` untuk beranda |
-| PATCH | `/api/settings` | ADMIN | `clubName?, description?, contactEmail?, contactPhone?, whatsappLink?, pointsWin?, pointsLoss? (≤0), registrationOpen?, tieBreak?, trainingDays?, trainingStart?, trainingEnd?, trainingLocation?, trainingMapUrl?, …` |
-| GET | `/api/settings/ranks` | publik | Daftar rentang rank |
-| POST | `/api/settings/ranks` | ADMIN | `{ name, minPoints, maxPoints?, order, isActive }` |
-| PATCH | `/api/settings/ranks/:id` | ADMIN | Ubah rentang; divalidasi anti tumpang-tindih terhadap seluruh set; `maxPoints: null` = tanpa batas atas |
-| DELETE | `/api/settings/ranks/:id` | ADMIN | Hapus rentang rank |
+| GET | `/api/settings` | publik | `{ club, stats }` — `stats: { members, matches, events }` |
+| PATCH | `/api/settings` | ADMIN | `clubName?, logoUrl?, description?, contactEmail?, contactPhone?, whatsappLink?, socialLinks?, registrationOpen?, trainingDays?, trainingStart?, trainingEnd?, trainingLocation?, trainingMapUrl?` |
 
-Aturan poin baru hanya berlaku untuk pertandingan berikutnya — ledger lama
-tidak pernah diubah.
+Tier/rank D–A dan sistem poin klub sudah dihapus; endpoint `/settings/ranks`
+dan `/members/:id/points` tidak ada.
+`registrationOpen` tetap menjadi gerbang registrasi publik.
 
 Jadwal latihan: `trainingDays` berupa daftar hari dipisah koma
 (`Jumat,Sabtu,Minggu`), `trainingStart`/`trainingEnd` format `HH:MM`, serta
@@ -190,6 +191,25 @@ Jadwal latihan: `trainingDays` berupa daftar hari dipisah koma
 | GET | `/api/gallery/:id` | publik* | Item terbit bebas; draf hanya ADMIN |
 | PATCH | `/api/gallery/:id` | ADMIN | JSON `{ title?, description?, category?, isPublished? }` atau multipart + `image` (ganti gambar) |
 | DELETE | `/api/gallery/:id` | ADMIN | Hapus record + file gambar |
+
+---
+
+## Products (Toko) — `/api/products`
+
+| Method | Path | Auth | Keterangan |
+|---|---|---|---|
+| GET | `/api/products` | publik | Hanya produk terbit; `page, limit, search` |
+| GET | `/api/products/all` | ADMIN | Semua status; filter `published=true\|false`, `search, page, limit` |
+| POST | `/api/products` | ADMIN | Multipart: `cover` (wajib kecuali memakai `imageUrl`), `images` (maks. 5), `name`, `description?`, `variants` (JSON `[{ label, price }]`, min. 1), `isPublished ('true'\|'false', default true)`, `sortOrder?` |
+| GET | `/api/products/:id` | opsional | Produk terbit bebas; draf hanya ADMIN |
+| PATCH | `/api/products/:id` | ADMIN | Ganti cover `cover`, tambah foto `images`, hapus `removeImageIds` (JSON array id), ganti varian `variants`, ubah `name/description/isPublished/sortOrder/imageUrl` |
+| DELETE | `/api/products/:id` | ADMIN | Hapus produk + semua file gambar |
+
+Item memuat `{ id, name, description, imageUrl, isPublished, sortOrder,
+variants: [{ id, label, price }], minPrice, maxPrice, createdBy, createdAt,
+updatedAt }`; detail menambahkan `images: [{ id, imageUrl }]`. Harga dalam
+rupiah (integer, >= 0), label varian unik per produk. Tidak ada stok, cart,
+atau pencatatan pesanan — pembelian dikonfirmasi lewat WhatsApp admin.
 
 ---
 

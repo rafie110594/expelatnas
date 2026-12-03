@@ -34,14 +34,6 @@ enum TeamSide {
   B
 }
 
-enum PointTxType {
-  INITIAL // poin awal anggota (bukan hasil pertandingan)
-  MATCH_WIN // +poin kemenangan
-  MATCH_LOSS // -poin kekalahan
-  ADJUSTMENT // penyesuaian resmi oleh admin
-  REVERSAL // pembatalan dampak transaksi (koreksi hasil)
-}
-
 enum EventStatus {
   DRAFT
   PUBLISHED
@@ -72,47 +64,22 @@ model User {
   refreshTokens   RefreshToken[]
   participations  MatchParticipant[]
   recordedMatches Match[]            @relation("MatchRecordedBy")
-  memberTx        PointTransaction[] @relation("TxMember")
-  txCreatedBy     PointTransaction[] @relation("TxCreatedBy")
   auditLogs       AuditLog[]
   galleryItems    Gallery[]
   events          Event[]
+  createdProducts Product[]          @relation("ProductCreatedBy")
 
   @@index([role, status])
 }
 
 model MemberProfile {
-  id           String    @id @default(cuid())
-  userId       String    @unique
-  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  memberNumber String    @unique @db.VarChar(20)
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  memberNumber String   @unique @db.VarChar(20)
   photoUrl     String?
-  phone        String?   @db.VarChar(20)
-  dateJoined   DateTime  @default(now())
-
-  // Poin & rank
-  initialPoints Int          @default(0) // poin awal — terpisah dari hasil pertandingan
-  currentPoints Int          @default(0) // cache = jumlah transaksi poin aktif
-  rankId        String?
-  rank          RankSetting? @relation(fields: [rankId], references: [id], onDelete: SetNull)
-
-  @@index([currentPoints])
-  @@index([rankId])
-}
-
-// ---------- Rank ----------
-
-model RankSetting {
-  id        String   @id @default(cuid())
-  name      String   @unique @db.VarChar(20) // D | C | B | A
-  minPoints Int
-  maxPoints Int? // null = tanpa batas atas (Rank A)
-  order     Int      @unique // urutan tampil
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  members MemberProfile[]
+  phone        String?  @db.VarChar(20)
+  dateJoined   DateTime @default(now())
 }
 
 // ---------- Pertandingan ----------
@@ -141,8 +108,7 @@ model Match {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  participants      MatchParticipant[]
-  pointTransactions PointTransaction[]
+  participants MatchParticipant[]
 
   @@index([status])
   @@index([scheduledAt])
@@ -161,43 +127,6 @@ model MatchParticipant {
   @@unique([matchId, memberId])
   @@index([memberId])
 }
-
-// ---------- Transaksi Poin (ledger tidak bisa hilang) ----------
-
-model PointTransaction {
-  id       String @id @default(cuid())
-  memberId String
-  member   User   @relation("TxMember", fields: [memberId], references: [id], onDelete: Cascade)
-
-  matchId String?
-  match   Match?  @relation(fields: [matchId], references: [id], onDelete: SetNull)
-
-  type         PointTxType
-  pointsBefore Int
-  delta        Int
-  pointsAfter  Int
-  reason       String?
-
-  // Status koreksi: transaksi lama ditandai isReversed + dicatat tx pembaliknya
-  isReversed Boolean           @default(false)
-  reversesId String?           @unique
-  reverses   PointTransaction? @relation("TxReverses", fields: [reversesId], references: [id], onDelete: SetNull)
-  reversedBy PointTransaction? @relation("TxReverses")
-
-  createdBy     String?
-  createdByUser User?   @relation("TxCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
-
-  createdAt DateTime @default(now())
-
-  @@index([memberId, createdAt])
-  @@index([matchId])
-}
-
-// ---------- Pengaturan ----------
-
-// Catatan: pengaturan ranking per anggota (MemberRankingSettings) diwakili oleh
-// MemberProfile.initialPoints + PointTransaction tipe INITIAL/ADJUSTMENT,
-// sehingga riwayat poin tetap terstruktur dan dapat diaudit.
 
 // ---------- Galeri & Event ----------
 
@@ -235,6 +164,52 @@ model Event {
   @@index([status, startAt])
 }
 
+// ---------- Toko / Merchandise ----------
+
+model Product {
+  id            String  @id @default(cuid())
+  name          String  @db.VarChar(160)
+  description   String?
+  imageUrl      String? // foto utama / cover
+  imagePublicId String?
+  isPublished   Boolean @default(true)
+  sortOrder     Int     @default(0)
+
+  createdById String
+  createdBy   User   @relation("ProductCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+
+  variants ProductVariant[]
+  images   ProductImage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model ProductVariant {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String  @db.VarChar(60) // S, M, L, XXL, 1 tube, 1 slop, dll.
+  price     Int // rupiah
+  sortOrder Int     @default(0)
+
+  @@unique([productId, label])
+  @@index([productId])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  publicId  String?
+  sortOrder Int     @default(0)
+
+  @@index([productId, sortOrder])
+}
+
 model ClubSettings {
   id Int @id @default(1) // singleton
 
@@ -246,13 +221,8 @@ model ClubSettings {
   whatsappLink String?
   socialLinks  Json?
 
-  // Aturan poin (default klub: menang +3, kalah -2)
-  pointsWin  Int @default(3)
-  pointsLoss Int @default(-2)
-
   // Kebijakan
   registrationOpen Boolean @default(true)
-  tieBreak         String  @default("MORE_WINS") @db.VarChar(30) // MORE_WINS | OLDEST_JOINED
 
   // Jadwal latihan rutin (bisa diubah admin)
   trainingDays     String  @default("Jumat,Sabtu,Minggu") @db.VarChar(80)
@@ -271,7 +241,7 @@ model AuditLog {
   id        String   @id @default(cuid())
   adminId   String
   admin     User     @relation(fields: [adminId], references: [id], onDelete: Cascade)
-  action    String   @db.VarChar(60) // MATCH_COMPLETE | MATCH_CORRECT | POINT_ADJUST | RANK_UPDATE | MEMBER_CREATE ...
+  action    String   @db.VarChar(60) // MATCH_COMPLETE | MATCH_CORRECT | MEMBER_CREATE ...
   entity    String   @db.VarChar(60)
   entityId  String?
   before    Json?

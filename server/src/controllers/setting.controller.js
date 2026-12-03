@@ -1,5 +1,5 @@
 // ============================================================
-// Controller pengaturan klub & rank
+// Controller pengaturan klub
 // ============================================================
 const settingService = require('../services/setting.service');
 
@@ -20,46 +20,4 @@ async function updateSettings(req, res, next) {
   }
 }
 
-async function listRanks(req, res, next) {
-  try {
-    res.json({ success: true, data: { ranks: await settingService.listRanks() } });
-  } catch (err) {
-    next(err);
-  }
-}
-
-async function createRank(req, res, next) {
-  try {
-    const rank = await settingService.createRank(req.body, req.auth);
-    res.status(201).json({ success: true, message: 'Rank dibuat', data: rank });
-  } catch (err) {
-    next(err);
-  }
-}
-
-async function updateRank(req, res, next) {
-  try {
-    const rank = await settingService.updateRank(req.params.id, req.body, req.auth);
-    res.json({ success: true, message: 'Rank diperbarui', data: rank });
-  } catch (err) {
-    next(err);
-  }
-}
-
-async function deleteRank(req, res, next) {
-  try {
-    const result = await settingService.deleteRank(req.params.id, req.auth);
-    res.json({ success: true, message: 'Rank dihapus', data: result });
-  } catch (err) {
-    next(err);
-  }
-}
-
-module.exports = {
-  getSettings,
-  updateSettings,
-  listRanks,
-  createRank,
-  updateRank,
-  deleteRank,
-};
+module.exports = { getSettings, updateSettings };

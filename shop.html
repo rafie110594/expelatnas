@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a56db" />
+  <title>Shop - PB EX PELATNAS</title>
+  <link rel="icon" href="assets/logo-round.png" type="image/png" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link href="https://fonts.gstatic.com" crossorigin rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/theme.css" />
+  <link rel="stylesheet" href="assets/splash.css" />
+  <style>
+    html, body { background: #f5f8ff; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .variant-btn.is-active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  </style>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/ui.js"></script>
+</head>
+<body class="pb-bg min-h-screen flex flex-col antialiased">
+  <div id="pbSplash" class="pb-splash" role="status" aria-live="polite" aria-label="Memuat situs PB EX PELATNAS"></div>
+  <script src="assets/splash.js"></script>
+
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-blue-100">
+    <div class="h-1 w-full pb-accent-line"></div>
+    <div class="max-w-6xl mx-auto h-16 px-4 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0">
+        <img src="assets/logo-round.png" alt="Logo PB Ex Pelatnas" class="h-10 w-10 rounded-full shadow-lg shadow-blue-600/20" />
+        <span class="leading-tight min-w-0">
+          <span class="block font-display text-[15px] font-bold tracking-tight text-slate-900 truncate">PB EX PELATNAS</span>
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Toko Club</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-[12px] font-bold">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Home</a>
+        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Klasmen</a>
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Ranking</a>
+        <a href="events.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Event</a>
+        <a href="shop.html" class="px-3.5 py-2 rounded-full bg-orange-50 text-orange-700">Shop</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-2" id="authNav">
+        <a href="member-login.html" class="px-3.5 py-2 rounded-full text-[12px] font-bold text-slate-600 hover:bg-slate-50 transition-colors">Masuk</a>
+        <a href="member-register.html" class="px-4 py-2 rounded-full text-[12px] font-bold pb-btn transition-colors">Daftar</a>
+      </div>
+
+      <button type="button" id="mobileMenuBtn" class="md:hidden h-10 w-10 rounded-full border border-blue-100 bg-white text-slate-700 grid place-items-center shadow-sm" aria-label="Buka menu" aria-haspopup="true" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="material-symbols-outlined text-[22px]">menu</span>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden absolute inset-x-0 top-full border-t border-blue-100 bg-white shadow-xl shadow-blue-900/10 max-h-[calc(100vh-4.5rem)] overflow-y-auto" aria-hidden="true">
+      <nav class="max-w-6xl mx-auto px-3 pt-3 pb-2 grid gap-1 text-[13px] font-bold" aria-label="Menu utama">
+        <a href="index.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">home</span>Home
+        </a>
+        <a href="leaderboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Klasmen
+        </a>
+        <a href="ranking.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">military_tech</span>Ranking
+        </a>
+        <a href="events.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">event</span>Event
+        </a>
+        <a href="shop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-orange-50 text-orange-700">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>Shop
+        </a>
+      </nav>
+      <div class="max-w-6xl mx-auto px-3 pb-3">
+        <div class="border-t border-blue-100/80 pt-2">
+          <div id="mobileAuthNav" class="grid gap-1 text-[13px] font-bold">
+            <a href="member-login.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+              <span class="material-symbols-outlined text-[20px]">login</span>Masuk
+            </a>
+            <a href="member-register.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl pb-btn">
+              <span class="material-symbols-outlined text-[20px]">person_add</span>Daftar
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="pb-hero text-white">
+      <div class="max-w-6xl mx-auto px-4 pt-10 pb-12 md:pt-14 md:pb-16">
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-300">Merchandise resmi</p>
+        <h1 class="font-display text-3xl md:text-5xl font-bold tracking-tight mt-2">Toko PB EX PELATNAS</h1>
+        <p class="mt-3 max-w-2xl text-[13px] md:text-[14px] leading-relaxed text-blue-100">Jersey, perlengkapan latihan, dan kebutuhan bulutangkis. Pilih varian lalu pesan langsung ke admin.</p>
+        <span class="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-[11px] font-bold text-blue-100">
+          <span class="material-symbols-outlined text-[15px]">chat</span>
+          Pembayaran langsung ke admin via WhatsApp
+        </span>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 -mt-6 relative z-10">
+      <div class="rounded-2xl border border-blue-100 bg-white p-2 shadow-xl shadow-blue-900/5">
+        <label class="relative block">
+          <span class="material-symbols-outlined absolute inset-y-0 left-3 my-auto h-5 flex items-center text-[20px] text-slate-400 pointer-events-none">search</span>
+          <input id="shopSearch" type="search" placeholder="Cari produk..." class="w-full h-11 pl-10 pr-3 rounded-xl bg-slate-50 border border-slate-200 text-[13px] outline-none focus:border-blue-400 focus:bg-white" />
+        </label>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-8">
+      <div id="shopList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="h-64 rounded-2xl bg-white border border-blue-100 animate-pulse sm:col-span-2 lg:col-span-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-blue-100 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/logo-round.png" alt="" class="h-8 w-8 rounded-full" />
+        <div>
+          <p class="font-display text-[13px] font-bold">PB EX PELATNAS</p>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Toko Club</p>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-400">Stok &amp; pembayaran dikonfirmasi langsung oleh admin.</p>
+    </div>
+  </footer>
+
+  <div id="shopModal" class="fixed inset-0 z-[70] hidden bg-slate-900/40 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-blue-100 bg-white shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 sticky top-0 bg-white rounded-t-2xl z-10">
+        <div class="min-w-0">
+          <h2 class="font-display text-lg font-bold truncate" id="shopModalTitle">Detail Produk</h2>
+          <p class="text-[11px] text-slate-400">Pilih varian, lalu pesan via WhatsApp.</p>
+        </div>
+        <button type="button" id="shopModalClose" class="h-8 w-8 rounded-lg hover:bg-slate-100 grid place-items-center shrink-0" aria-label="Tutup"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="p-4" id="shopModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var esc = PBUI.escapeHtml;
+      var WA_NUMBER = (window.PB_CONFIG && window.PB_CONFIG.WHATSAPP_NUMBER) || '6285737139399';
+      var PRODUCTS = [];
+      var current = null;
+      var currentImage = '';
+      var currentVariant = 0;
+
+      function initials(name) {
+        var parts = String(name || '?').trim().split(/\s+/);
+        return ((parts[0] || '?')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+      }
+
+      function rp(n) { return 'Rp ' + PBUI.fmtNum(n); }
+
+      function priceLabel(p) {
+        if (p.minPrice === p.maxPrice) return rp(p.minPrice);
+        return rp(p.minPrice) + ' – ' + rp(p.maxPrice);
+      }
+
+      function renderAuthNav(user) {
+        PBUI.renderMobileAuth(user);
+        var el = document.getElementById('authNav');
+        if (!user) return;
+        var dash = user.role === 'ADMIN' ? 'admin.html' : 'member.html';
+        el.innerHTML =
+          '<a href="' + dash + '" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-full text-[12px] font-bold text-slate-600 hover:bg-slate-50 transition-colors"><span class="material-symbols-outlined text-[18px]">dashboard</span>' + (user.role === 'ADMIN' ? 'Admin' : 'Dashboard') + '</a>' +
+          '<a href="' + dash + '" class="h-9 w-9 rounded-full bg-blue-100 text-blue-700 grid place-items-center font-bold text-[11px] ring-2 ring-white shadow-sm" title="' + esc(user.fullName) + '">' + esc(initials(user.fullName)) + '</a>';
+      }
+      Session.init().then(renderAuthNav).catch(function () {});
+
+      function cover(p, cls) {
+        if (p.imageUrl) {
+          return '<img src="' + esc(p.imageUrl) + '" alt="' + esc(p.name) + '" class="' + cls + ' object-cover" loading="lazy" />';
+        }
+        return '<div class="' + cls + ' pb-poster grid place-items-center"><span class="material-symbols-outlined text-white/85 text-5xl">storefront</span></div>';
+      }
+
+      function card(p) {
+        var labels = (p.variants || []).map(function (v) { return v.label; });
+        return '<article class="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col">' +
+          '<button type="button" class="block text-left" onclick="openShopProduct(\'' + p.id + '\')">' +
+          '<div class="relative">' + cover(p, 'h-44 w-full') +
+          '<span class="absolute left-3 top-3 px-2.5 py-1 rounded-lg bg-white/95 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">' + (p.isPublished ? 'Tersedia' : 'Draf') + '</span>' +
+          '</div></button>' +
+          '<div class="p-4 flex-1 flex flex-col">' +
+          '<button type="button" class="text-left" onclick="openShopProduct(\'' + p.id + '\')">' +
+          '<h2 class="font-display text-[17px] font-bold leading-snug">' + esc(p.name) + '</h2>' +
+          '<p class="mt-1 font-display text-[16px] font-bold text-blue-700">' + esc(priceLabel(p)) + '</p>' +
+          '</button>' +
+          '<div class="mt-2 flex flex-wrap gap-1">' +
+          labels.slice(0, 5).map(function (label) {
+            return '<span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600">' + esc(label) + '</span>';
+          }).join('') +
+          (labels.length > 5 ? '<span class="px-2 py-0.5 text-[10px] font-bold text-slate-400">+' + (labels.length - 5) + '</span>' : '') +
+          '</div>' +
+          '<button type="button" class="mt-4 w-full py-2.5 rounded-xl pb-btn text-[11px] font-bold flex items-center justify-center gap-1.5" onclick="openShopProduct(\'' + p.id + '\')">' +
+          '<span class="material-symbols-outlined text-[17px]">visibility</span>Lihat &amp; Pesan</button>' +
+          '</div></article>';
+      }
+
+      function renderProducts() {
+        var box = document.getElementById('shopList');
+        var term = (document.getElementById('shopSearch').value || '').trim().toLowerCase();
+        var items = PRODUCTS.filter(function (p) {
+          return !term || String(p.name || '').toLowerCase().indexOf(term) !== -1;
+        });
+        if (!items.length) {
+          PBUI.showEmpty(box, term ? 'Produk tidak ditemukan' : 'Belum ada produk di toko', 'storefront');
+          return;
+        }
+        box.innerHTML = items.map(card).join('');
+      }
+
+      function loadProducts() {
+        var box = document.getElementById('shopList');
+        PBUI.setLoading(box, 'Memuat produk...');
+        api.get('/products?limit=100').then(function (data) {
+          PRODUCTS = (data && data.items) || [];
+          renderProducts();
+        }).catch(function (e) {
+          PBUI.showError(box, e && e.message, loadProducts);
+        });
+      }
+
+      function closeShopModal() {
+        var modal = document.getElementById('shopModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function selectShopImage(url, btn) {
+        currentImage = url;
+        var main = document.getElementById('shopMainImage');
+        if (main) main.src = url;
+        document.querySelectorAll('#shopThumbs button').forEach(function (b) {
+          b.className = 'h-14 w-14 rounded-lg overflow-hidden border-2 ' + (b === btn ? 'border-blue-600' : 'border-transparent opacity-70 hover:opacity-100');
+        });
+      }
+
+      function selectShopVariant(index) {
+        currentVariant = index;
+        document.querySelectorAll('#shopVariants .variant-btn').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-idx')) === index);
+        });
+        updateOrderLink();
+      }
+
+      function updateOrderLink() {
+        var link = document.getElementById('shopOrderBtn');
+        if (!link || !current) return;
+        var v = current.variants[currentVariant];
+        var msg = 'Halo Admin PB EX PELATNAS, saya ingin memesan:\n\n' +
+          'Produk: ' + current.name + '\n' +
+          'Varian: ' + v.label + '\n' +
+          'Harga: ' + rp(v.price) + '\n\n' +
+          'Mohon info ketersediaan dan pembayaran. Terima kasih.';
+        link.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      }
+
+      function renderShopModal(p) {
+        current = p;
+        currentVariant = 0;
+        var images = [p.imageUrl].concat((p.images || []).map(function (img) { return img.imageUrl; }));
+        images = images.filter(function (url, idx) { return url && images.indexOf(url) === idx; });
+        currentImage = images[0] || '';
+        document.getElementById('shopModalTitle').textContent = p.name;
+
+        var thumbs = images.map(function (url, idx) {
+          return '<button type="button" class="h-14 w-14 rounded-lg overflow-hidden border-2 ' + (idx === 0 ? 'border-blue-600' : 'border-transparent opacity-70 hover:opacity-100') + '" onclick="selectShopImage(\'' + esc(url).replace(/'/g, '\\&#39;') + '\', this)">' +
+            '<img src="' + esc(url) + '" alt="" class="h-full w-full object-cover" /></button>';
+        }).join('');
+
+        var variants = (p.variants || []).map(function (v, idx) {
+          return '<button type="button" data-idx="' + idx + '" class="variant-btn ' + (idx === 0 ? 'is-active' : '') + ' flex items-center justify-between gap-3 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-[12px] font-bold text-slate-700 hover:border-blue-300 transition-colors" onclick="selectShopVariant(' + idx + ')">' +
+            '<span>' + esc(v.label) + '</span><span class="text-blue-700">' + esc(rp(v.price)) + '</span></button>';
+        }).join('');
+
+        document.getElementById('shopModalBody').innerHTML =
+          '<div class="grid sm:grid-cols-2 gap-4">' +
+          '<div>' +
+          (currentImage
+            ? '<img id="shopMainImage" src="' + esc(currentImage) + '" alt="' + esc(p.name) + '" class="w-full h-56 sm:h-64 rounded-xl object-cover border border-slate-200" />'
+            : '<div class="w-full h-56 sm:h-64 rounded-xl pb-poster grid place-items-center"><span class="material-symbols-outlined text-white/85 text-6xl">storefront</span></div>') +
+          '<div class="mt-2 flex flex-wrap gap-2" id="shopThumbs">' + thumbs + '</div>' +
+          '</div>' +
+          '<div class="flex flex-col">' +
+          '<p class="text-[11px] font-extrabold uppercase tracking-widest text-blue-600">Harga</p>' +
+          '<p class="font-display text-2xl font-bold text-blue-700">' + esc(priceLabel(p)) + '</p>' +
+          '<p class="mt-4 mb-1.5 text-[11px] font-extrabold uppercase tracking-widest text-slate-400">Pilih varian</p>' +
+          '<div class="grid gap-1.5" id="shopVariants">' + variants + '</div>' +
+          '<a id="shopOrderBtn" href="#" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5B] text-white text-[12px] font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-900/10 transition-colors">' +
+          '<span class="material-symbols-outlined text-[19px]">chat</span>Pesan via WhatsApp</a>' +
+          '<p class="mt-2 text-[10px] text-slate-400 leading-relaxed">Pembayaran dan ketersediaan stok dikonfirmasi langsung oleh admin melalui WhatsApp.</p>' +
+          '</div></div>' +
+          (p.description
+            ? '<div class="mt-4 pt-4 border-t border-slate-100"><p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 mb-1.5">Deskripsi</p><p class="text-[12px] leading-relaxed text-slate-600 whitespace-pre-line">' + esc(p.description) + '</p></div>'
+            : '');
+
+        updateOrderLink();
+      }
+
+      function openShopProduct(id) {
+        api.get('/products/' + id).then(function (p) {
+          renderShopModal(p);
+          var modal = document.getElementById('shopModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }).catch(function (e) {
+          PBUI.toast(e && e.message ? e.message : 'Gagal memuat produk', 'error');
+        });
+      }
+
+      window.openShopProduct = openShopProduct;
+      window.selectShopVariant = selectShopVariant;
+      window.selectShopImage = selectShopImage;
+
+      document.getElementById('shopSearch').addEventListener('input', renderProducts);
+      document.getElementById('shopModalClose').addEventListener('click', closeShopModal);
+      document.getElementById('shopModal').addEventListener('click', function (e) {
+        if (e.target === this) closeShopModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeShopModal();
+      });
+
+      loadProducts();
+    })();
+  </script>
+  <script src="assets/whatsapp-fab.js"></script>
+</body>
+</html>

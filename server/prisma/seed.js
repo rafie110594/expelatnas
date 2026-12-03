@@ -12,24 +12,7 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Menjalankan seed...');
 
-  // ---------- 1. Rank (D 0-19, C 20-39, B 40-59, B+ 60-79, A 80+) ----------
-  const ranks = [
-    { name: 'D', minPoints: 0, maxPoints: 19, order: 1 },
-    { name: 'C', minPoints: 20, maxPoints: 39, order: 2 },
-    { name: 'B', minPoints: 40, maxPoints: 59, order: 3 },
-    { name: 'B+', minPoints: 60, maxPoints: 79, order: 4 },
-    { name: 'A', minPoints: 80, maxPoints: null, order: 5 },
-  ];
-  for (const r of ranks) {
-    await prisma.rankSetting.upsert({
-      where: { name: r.name },
-      update: { minPoints: r.minPoints, maxPoints: r.maxPoints, order: r.order, isActive: true },
-      create: r,
-    });
-  }
-  console.log(`   ${ranks.length} rank (D, C, B, B+, A)`);
-
-  // ---------- 2. Pengaturan klub (singleton) ----------
+  // ---------- 1. Pengaturan klub (singleton) ----------
   const training = {
     trainingDays: 'Jumat,Sabtu,Minggu',
     trainingStart: '19:00',
@@ -49,14 +32,11 @@ async function main() {
       contactEmail: 'secretariat@pbexpelatnas.id',
       contactPhone: '+62 812-3456-7890',
       whatsappLink: 'https://wa.me/628123456789',
-      pointsWin: 3,
-      pointsLoss: -2,
       registrationOpen: true,
-      tieBreak: 'MORE_WINS',
       ...training,
     },
   });
-  console.log('   ✓ Pengaturan klub (menang +3, kalah -2)');
+  console.log('   ✓ Pengaturan klub');
 
   // ---------- 3. Akun admin ----------
   const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@pbexpelatnas.id';
@@ -98,8 +78,6 @@ async function main() {
         create: {
           memberNumber: 'PB-0001',
           phone: '812-9988-7766',
-          initialPoints: 0,
-          currentPoints: 0,
         },
       },
     },

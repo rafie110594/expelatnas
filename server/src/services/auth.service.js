@@ -8,7 +8,6 @@ const prisma = require('../config/prisma');
 const ApiError = require('../utils/ApiError');
 const { signAccessToken } = require('../utils/jwt');
 const { generateMemberNumber } = require('../utils/memberNumber');
-const { resolveRank } = require('../utils/rank');
 
 const REFRESH_COOKIE = 'pb_refresh';
 
@@ -103,8 +102,6 @@ async function register(data, req) {
         userId: created.id,
         memberNumber: await generateMemberNumber(tx),
         phone: data.phone || null,
-        initialPoints: 0,
-        currentPoints: 0,
       },
     });
     return created;
@@ -179,23 +176,12 @@ async function changePassword(userId, currentPassword, newPassword) {
 // ---------- Profil sendiri ----------
 
 async function getMe(userId) {
-  const [user, ranks] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: userId },
-      include: { profile: { include: { rank: true } } },
-    }),
-    prisma.rankSetting.findMany({
-      where: { isActive: true },
-      orderBy: { order: 'asc' },
-    }),
-  ]);
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    include: { profile: true },
+  });
   if (!user) throw ApiError.notFound('Pengguna tidak ditemukan');
-
-  const safe = publicUser(user);
-  if (safe.profile) {
-    safe.profile.rank = resolveRank(safe.profile.currentPoints, ranks);
-  }
-  return safe;
+  return publicUser(user);
 }
 
 module.exports = {

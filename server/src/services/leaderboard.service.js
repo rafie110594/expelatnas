@@ -1,21 +1,24 @@
 // ============================================================
-// Service leaderboard
-//
-// Urutan: poin desc → tie-break (ClubSettings.tieBreak:
-//   MORE_WINS = kemenangan terbanyak, OLDEST_JOINED = bergabung
-//   paling dulu) → nomor anggota (penentu akhir, selalu konsisten).
-// Posisi dihitung TERLEBIH DAHULU atas seluruh anggota, baru
-// filter/pencarian/paginasi diterapkan — posisi tetap global.
-// Field publik aman: tanpa email, telepon, status, tanggal lahir.
+// Service leaderboard — dua kategori:
+//   1. Ranking skor — akumulasi skor tim tiap laga (podium ranking)
+//   2. Menang terbanyak — dasar klasmen (win rate → jumlah main)
+// Posisi dihitung global sebelum filter/paginasi.
 // ============================================================
 const prisma = require('../config/prisma');
 const ApiError = require('../utils/ApiError');
-const { resolveRank } = require('../utils/rank');
-const memberService = require('./member.service');
+const { buildRecord, compareScore, winRateOf } = require('../utils/matchRecord');
 
-/** Susun klasemen lengkap (urut + posisi) dari seluruh anggota aktif */
+function compareWins(a, b) {
+  if (b.wins !== a.wins) return b.wins - a.wins;
+  const rateDiff =
+    winRateOf(b.wins, b.matchesPlayed) - winRateOf(a.wins, a.matchesPlayed);
+  if (rateDiff !== 0) return rateDiff;
+  if (b.matchesPlayed !== a.matchesPlayed) return b.matchesPlayed - a.matchesPlayed;
+  return String(a.memberNumber).localeCompare(String(b.memberNumber));
+}
+
 async function buildStandings() {
-  const [users, parts, settings, ranks] = await Promise.all([
+  const [users, parts] = await Promise.all([
     prisma.user.findMany({
       where: { role: 'MEMBER', status: 'ACTIVE' },
       select: {
@@ -27,36 +30,36 @@ async function buildStandings() {
           select: {
             memberNumber: true,
             photoUrl: true,
-            currentPoints: true,
             dateJoined: true,
           },
         },
       },
     }),
-    // Semua partisipasi match selesai — untuk hitung kemenangan (tie-break)
     prisma.matchParticipant.findMany({
       where: { match: { status: 'COMPLETED' } },
       select: {
         memberId: true,
         team: true,
-        match: { select: { teamAScore: true, teamBScore: true } },
+        match: {
+          select: {
+            id: true,
+            title: true,
+            teamAScore: true,
+            teamBScore: true,
+            scheduledAt: true,
+            completedAt: true,
+            createdAt: true,
+          },
+        },
       },
     }),
-    prisma.clubSettings.findUnique({ where: { id: 1 } }),
-    memberService.getRankSettings(),
   ]);
 
-  const wins = new Map();
-  const losses = new Map();
+  const byMember = new Map();
   for (const p of parts) {
-    const { teamAScore, teamBScore } = p.match;
-    if (teamAScore == null || teamBScore == null || teamAScore === teamBScore) continue;
-    const winner = teamAScore > teamBScore ? 'A' : 'B';
-    if (p.team === winner) wins.set(p.memberId, (wins.get(p.memberId) || 0) + 1);
-    else losses.set(p.memberId, (losses.get(p.memberId) || 0) + 1);
+    if (!byMember.has(p.memberId)) byMember.set(p.memberId, []);
+    byMember.get(p.memberId).push(p);
   }
-
-  const tieBreak = settings?.tieBreak || 'MORE_WINS';
 
   const items = users
     .filter((u) => u.profile)
@@ -67,40 +70,28 @@ async function buildStandings() {
       alias: u.alias || null,
       gender: u.gender,
       photoUrl: u.profile.photoUrl,
-      currentPoints: u.profile.currentPoints,
-      rank: resolveRank(u.profile.currentPoints, ranks),
-      wins: wins.get(u.id) || 0,
-      losses: losses.get(u.id) || 0,
-      matchesPlayed: (wins.get(u.id) || 0) + (losses.get(u.id) || 0),
       dateJoined: u.profile.dateJoined,
+      ...buildRecord(byMember.get(u.id) || []),
     }));
 
-  items.sort((a, b) => {
-    if (b.currentPoints !== a.currentPoints) return b.currentPoints - a.currentPoints;
-    if (tieBreak === 'OLDEST_JOINED') {
-      const d = new Date(a.dateJoined) - new Date(b.dateJoined);
-      if (d !== 0) return d;
-    } else {
-      if (b.wins !== a.wins) return b.wins - a.wins;
-    }
-    return a.memberNumber.localeCompare(b.memberNumber); // deterministik
+  const winItems = [...items].sort(compareWins);
+  winItems.forEach((it, i) => {
+    it.winPosition = i + 1;
   });
 
-  items.forEach((it, i) => {
-    it.position = i + 1;
-    delete it.dateJoined;
+  const scoreItems = [...items].sort(compareScore);
+  scoreItems.forEach((it, i) => {
+    it.scorePosition = i + 1;
   });
 
-  return { items, tieBreak };
+  return { winItems, scoreItems };
 }
 
-// ---------- Daftar leaderboard (publik) ----------
-
 async function list(query) {
-  const { page, limit, search, rank } = query;
-  const { items: all, tieBreak } = await buildStandings();
+  const { page, limit, search, sort = 'score' } = query;
+  const { winItems, scoreItems } = await buildStandings();
+  let items = sort === 'wins' ? winItems : scoreItems;
 
-  let items = all;
   if (search) {
     const s = search.toLowerCase();
     items = items.filter(
@@ -110,12 +101,13 @@ async function list(query) {
         i.memberNumber.toLowerCase().includes(s)
     );
   }
-  if (rank === 'NONE') items = items.filter((i) => !i.rank);
-  else if (rank) items = items.filter((i) => i.rank && i.rank.name === rank);
 
   const total = items.length;
   const start = (page - 1) * limit;
-  const pageItems = items.slice(start, start + limit).map(({ id, ...safe }) => safe);
+  const pageItems = items.slice(start, start + limit).map(({ id, dateJoined, ...safe }) => ({
+    ...safe,
+    position: sort === 'wins' ? safe.winPosition : safe.scorePosition,
+  }));
 
   return {
     items: pageItems,
@@ -125,23 +117,29 @@ async function list(query) {
       total,
       totalPages: Math.max(1, Math.ceil(total / limit)),
     },
-    tieBreak,
+    sort,
   };
 }
 
-// ---------- Posisi sendiri (member login) ----------
-
 async function myPosition(userId) {
-  const { items, tieBreak } = await buildStandings();
-  const idx = items.findIndex((i) => i.id === userId);
-  if (idx === -1) {
+  const { winItems, scoreItems } = await buildStandings();
+  const winIdx = winItems.findIndex((i) => i.id === userId);
+  const scoreIdx = scoreItems.findIndex((i) => i.id === userId);
+  if (scoreIdx === -1) {
     throw ApiError.notFound('Anda tidak terdaftar di leaderboard');
   }
+
   return {
-    position: idx + 1,
-    totalParticipants: items.length,
-    tieBreak,
-    member: items[idx], // milik sendiri: id ikut disertakan
+    score: {
+      position: scoreIdx + 1,
+      totalParticipants: scoreItems.length,
+      member: scoreItems[scoreIdx],
+    },
+    wins: {
+      position: winIdx + 1,
+      totalParticipants: winItems.length,
+      member: winItems[winIdx],
+    },
   };
 }
 

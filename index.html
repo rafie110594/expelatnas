@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1a56db" />
-  <title>PB EX PELATNAS - Ranking Club</title>
+  <title>PB EX PELATNAS - Klasemen Club</title>
   <link rel="icon" href="assets/logo-round.png" type="image/png" />
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link href="https://fonts.gstatic.com" crossorigin rel="preconnect" />
@@ -39,14 +39,16 @@
         <img src="assets/logo-round.png" alt="Logo PB Ex Pelatnas" class="h-10 w-10 rounded-full shadow-lg shadow-blue-600/20" />
         <span class="leading-tight min-w-0">
           <span class="block font-display text-[15px] font-bold tracking-tight text-slate-900 truncate">PB EX PELATNAS</span>
-          <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Ranking Club</span>
+          <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Klasemen Club</span>
         </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-1 text-[12px] font-bold">
         <a href="index.html" class="px-3.5 py-2 rounded-full bg-orange-50 text-orange-700">Home</a>
-        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Ranking</a>
+        <a href="leaderboard.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Klasmen</a>
+        <a href="ranking.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Ranking</a>
         <a href="events.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Event</a>
+        <a href="shop.html" class="px-3.5 py-2 rounded-full text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors">Shop</a>
       </nav>
 
       <div class="hidden md:flex items-center gap-2" id="authNav">
@@ -65,10 +67,16 @@
           <span class="material-symbols-outlined text-[20px]">home</span>Home
         </a>
         <a href="leaderboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
-          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Ranking
+          <span class="material-symbols-outlined text-[20px]">leaderboard</span>Klasmen
+        </a>
+        <a href="ranking.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">military_tech</span>Ranking
         </a>
         <a href="events.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
           <span class="material-symbols-outlined text-[20px]">event</span>Event
+        </a>
+        <a href="shop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>Shop
         </a>
       </nav>
       <div class="max-w-6xl mx-auto px-3 pb-3">
@@ -95,19 +103,19 @@
         <div class="fade-up">
           <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-widest">
             <span class="h-1.5 w-1.5 rounded-full bg-orange-300"></span>
-            Sistem ranking resmi klub
+            Klasemen resmi klub
           </span>
           <h1 class="font-display text-[38px] leading-[1.05] md:text-[58px] md:leading-[1.02] font-bold tracking-tight mt-5">
-            Naikkan peringkatmu.<br /><span class="text-orange-300">Kuasai lapangan.</span>
+            Kejar kemenangan.<br /><span class="text-orange-300">Kuasai lapangan.</span>
           </h1>
           <p class="mt-5 max-w-xl text-[14px] md:text-[15px] leading-relaxed text-blue-100">
-            Setiap pertandingan dihitung. Menang menambah poin, kalah mengasah mental.
-            Pantau posisi, statistik, dan agenda klub dalam satu tempat.
+            Setiap pertandingan tercatat. Kemenangan menentukan klasmen, skor pertandingan
+            menentukan ranking, dan agenda klub tersedia dalam satu tempat.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <a href="leaderboard.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-blue-700 font-bold text-[13px] hover:bg-blue-50 transition-colors shadow-xl shadow-blue-950/20">
               <span class="material-symbols-outlined text-[20px]">leaderboard</span>
-              Lihat Ranking
+              Lihat Klasemen
             </a>
             <a href="member-register.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 border border-white/25 text-white font-bold text-[13px] hover:bg-white/15 transition-colors">
               <span class="material-symbols-outlined text-[20px]">person_add</span>
@@ -115,16 +123,16 @@
             </a>
           </div>
           <div class="mt-8 flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 text-[11px] font-bold">Menang +3 poin</span>
-            <span class="px-3 py-1.5 rounded-lg bg-rose-400/15 border border-rose-300/30 text-rose-100 text-[11px] font-bold">Kalah -2 poin</span>
-            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-blue-100 text-[11px] font-bold">5 tier: D sampai A</span>
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-400/15 border border-emerald-300/30 text-emerald-100 text-[11px] font-bold">Klasmen: kemenangan terbanyak</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-blue-100 text-[11px] font-bold">Ranking: total skor</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/20 text-blue-100 text-[11px] font-bold">Skor dijumlahkan tiap main</span>
           </div>
         </div>
 
         <div class="fade-up rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md p-4 md:p-5 shadow-2xl shadow-blue-950/30">
           <div class="flex items-center justify-between px-1">
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-100">Podium klasemen</p>
-            <a href="leaderboard.html" class="text-[11px] font-bold text-orange-300 hover:text-white">Semua</a>
+            <p class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-100">Podium ranking</p>
+            <a href="ranking.html" class="text-[11px] font-bold text-orange-300 hover:text-white">Semua</a>
           </div>
           <div class="mt-3" id="homeTop5">
             <div class="h-[300px] rounded-2xl bg-white/5 animate-pulse"></div>
@@ -143,28 +151,17 @@
     <section class="max-w-6xl mx-auto px-4 py-14 md:py-16">
       <div class="flex items-end justify-between gap-4 mb-7">
         <div>
-          <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Klasemen</p>
-          <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight mt-1">Peringkat teratas klub</h2>
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Papan klub</p>
+          <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight mt-1">Ranking &amp; Klasmen</h2>
         </div>
-        <a href="leaderboard.html" class="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-bold text-blue-600 hover:text-blue-800">
-          Lihat semua <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-        </a>
+        <div class="hidden sm:flex items-center gap-3 text-[12px] font-bold">
+          <a href="ranking.html" class="text-blue-600 hover:text-blue-800">Ranking skor</a>
+          <a href="leaderboard.html" class="text-emerald-600 hover:text-emerald-800">Klasmen menang</a>
+        </div>
       </div>
+      <p class="mb-3 text-[11px] font-extrabold uppercase tracking-[0.16em] text-emerald-600">Klasmen &middot; Kemenangan terbanyak</p>
       <div id="homeLeaderboard" class="grid md:grid-cols-2 gap-3">
         <div class="h-40 rounded-2xl bg-white border border-blue-100 animate-pulse md:col-span-2"></div>
-      </div>
-    </section>
-
-    <section class="bg-white border-y border-blue-100">
-      <div class="max-w-6xl mx-auto px-4 py-14 md:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-          <div>
-            <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">Tier ranking</p>
-            <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight mt-1">D, C, B, B+, A</h2>
-          </div>
-          <p class="text-[12px] text-slate-500 max-w-md">Rank dihitung otomatis dari total poin. Batas rentang dapat diperbarui oleh admin kapan saja.</p>
-        </div>
-        <div id="rankTiers" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
       </div>
     </section>
 
@@ -256,10 +253,10 @@
         <img src="assets/logo-round.png" alt="" class="h-8 w-8 rounded-full" />
         <div>
           <p class="font-display text-[13px] font-bold">PB EX PELATNAS</p>
-          <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Ranking Club</p>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Klasemen Club</p>
         </div>
       </div>
-      <p class="text-[11px] text-slate-400">Sistem poin resmi klub. Menang +3, kalah -2.</p>
+      <p class="text-[11px] text-slate-400">Klasemen resmi klub berbasis hasil pertandingan.</p>
     </div>
   </footer>
 
@@ -267,15 +264,6 @@
     (function () {
       'use strict';
       var esc = PBUI.escapeHtml;
-
-      var RANK_STYLE = {
-        A:  { chip: 'bg-[#021c97] text-white', bar: 'bg-[#021c97]', soft: 'bg-[#eef1ff] border-[#c7d2ff]', text: 'text-[#021c97]' },
-        'B+': { chip: 'bg-[#1231b8] text-white', bar: 'bg-[#1231b8]', soft: 'bg-[#eef1ff] border-[#c7d2ff]', text: 'text-[#1231b8]' },
-        B:  { chip: 'bg-[#fc6703] text-white', bar: 'bg-[#fc6703]', soft: 'bg-[#fff2e6] border-[#ffd0ab]', text: 'text-[#d15200]' },
-        C:  { chip: 'bg-[#ff9a4d] text-white', bar: 'bg-[#ff9a4d]', soft: 'bg-[#fff6ef] border-[#ffe0c7]', text: 'text-[#c2410c]' },
-        D:  { chip: 'bg-slate-500 text-white', bar: 'bg-slate-500', soft: 'bg-slate-50 border-slate-200', text: 'text-slate-700' }
-      };
-      var TIER_DESC = { A: 'Juara', 'B+': 'Elite', B: 'Kompetitif', C: 'Berkembang', D: 'Pemula' };
 
       function initials(name) {
         var parts = String(name || '?').trim().split(/\s+/);
@@ -291,12 +279,6 @@
           return '<img src="' + esc(src) + '" alt="" class="' + size + ' rounded-full object-cover border border-white shadow-sm shrink-0" />';
         }
         return '<span class="' + size + ' rounded-full bg-blue-100 text-blue-700 grid place-items-center font-bold shrink-0">' + esc(initials(m && m.fullName)) + '</span>';
-      }
-
-      function rankBadge(rank) {
-        if (!rank) return '<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold">Belum</span>';
-        var st = RANK_STYLE[rank.name] || RANK_STYLE.D;
-        return '<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ' + st.chip + '">' + esc(rank.name) + '</span>';
       }
 
       function displayName(m) {
@@ -328,7 +310,6 @@
           var stats = (data && data.stats) || {};
           PBUI.setText('#statMembers', PBUI.fmtNum(stats.members));
           PBUI.setText('#statEvents', PBUI.fmtNum(stats.events));
-          renderRanks((data && data.ranks) || []);
           renderTraining((data && data.club) || {});
         }).catch(function () {});
       }
@@ -403,27 +384,6 @@
         lightbox.classList.add('flex');
       });
 
-      function renderRanks(ranks) {
-        var box = document.getElementById('rankTiers');
-        if (!box) return;
-        if (!ranks.length) {
-          PBUI.showEmpty(box, 'Belum ada tier ranking', 'military_tech');
-          return;
-        }
-        box.innerHTML = ranks.map(function (r) {
-          var st = RANK_STYLE[r.name] || RANK_STYLE.D;
-          var range = r.maxPoints == null ? '>= ' + r.minPoints + ' Pts' : r.minPoints + ' - ' + r.maxPoints + ' Pts';
-          return '<div class="rounded-2xl border bg-white p-4 ' + st.soft + '">' +
-            '<div class="flex items-center justify-between gap-2">' +
-            '<span class="h-10 w-10 rounded-xl grid place-items-center font-display font-bold text-[15px] ' + st.chip + '">' + esc(r.name) + '</span>' +
-            '<span class="text-[10px] font-extrabold uppercase tracking-widest ' + st.text + '">' + esc(TIER_DESC[r.name] || 'Tier') + '</span>' +
-            '</div>' +
-            '<p class="mt-4 font-display text-[15px] font-bold text-slate-900">' + esc(range) + '</p>' +
-            '<p class="text-[11px] font-medium text-slate-500 mt-0.5">' + (r.isActive ? 'Aktif' : 'Nonaktif') + '</p>' +
-            '</div>';
-        }).join('');
-      }
-
       function renderPodium(items) {
         var box = document.getElementById('homeTop5');
         if (!box) return;
@@ -432,8 +392,8 @@
           return;
         }
         var top3 = items.slice(0, 3);
-        var maxPts = 1;
-        top3.forEach(function (m) { maxPts = Math.max(maxPts, Math.max(0, m.currentPoints || 0)); });
+        var maxPoints = 1;
+        top3.forEach(function (m) { maxPoints = Math.max(maxPoints, Math.max(0, m.totalScore || 0)); });
         var styles = [
           { ring: 'bg-amber-300 text-amber-900', grad: 'linear-gradient(180deg,#ffb703,#fc6703)' },
           { ring: 'bg-slate-200 text-slate-700', grad: 'linear-gradient(180deg,#9db4e3,#1231b8)' },
@@ -444,14 +404,14 @@
         order.forEach(function (idx) {
           var m = top3[idx];
           if (!m) return;
-          var ratio = Math.max(0, m.currentPoints || 0) / maxPts;
+          var ratio = Math.max(0, m.totalScore || 0) / maxPoints;
           var h = 46 + Math.round(ratio * 84);
           var s = styles[idx];
           podium += '<div class="flex-1 min-w-0 flex flex-col items-center">' +
             '<div class="relative">' + avatar(m, 'h-11 w-11 text-[12px] ring-2 ring-white/40') +
             '<span class="absolute -bottom-1 -right-1 h-5 w-5 rounded-full grid place-items-center text-[10px] font-display font-bold ' + s.ring + '">' + (idx + 1) + '</span></div>' +
             '<p class="mt-2 text-[11px] font-bold truncate max-w-full text-center">' + esc(displayName(m)) + '</p>' +
-            '<p class="text-[10px] text-orange-200 font-bold">' + PBUI.fmtNum(m.currentPoints) + ' pts</p>' +
+            '<p class="text-[10px] text-orange-200 font-bold">' + PBUI.fmtNum(m.totalScore) + ' skor</p>' +
             '<div class="mt-1.5 w-full rounded-t-xl" style="height:' + h + 'px;background:' + s.grad + '"></div>' +
             '</div>';
         });
@@ -462,7 +422,7 @@
               '<span class="w-5 text-center font-display text-[12px] font-bold text-orange-300">' + m.position + '</span>' +
               avatar(m, 'h-8 w-8 text-[10px]') +
               '<div class="min-w-0 flex-1"><p class="text-[12px] font-bold truncate">' + esc(displayName(m)) + '</p></div>' +
-              '<span class="font-display text-[13px] font-bold">' + PBUI.fmtNum(m.currentPoints) + '</span>' +
+              '<span class="font-display text-[13px] font-bold">' + PBUI.fmtNum(m.totalScore) + ' skor</span>' +
               '</div>';
           }).join('') + '</div>';
         }
@@ -471,23 +431,27 @@
 
       function loadLeaderboard() {
         var box = document.getElementById('homeLeaderboard');
-        api.get('/leaderboard?limit=5').then(function (data) {
-          var items = (data && data.items) || [];
-          renderPodium(items);
+        Promise.all([
+          api.get('/leaderboard?limit=5&sort=score'),
+          api.get('/leaderboard?limit=5&sort=wins')
+        ]).then(function (results) {
+          var scores = (results[0] && results[0].items) || [];
+          var wins = (results[1] && results[1].items) || [];
+          renderPodium(scores);
           if (!box) return;
-          if (!items.length) {
+          if (!wins.length) {
             PBUI.showEmpty(box, 'Belum ada anggota di klasemen', 'leaderboard');
             return;
           }
-          box.innerHTML = items.map(function (m, i) {
-            var medal = i === 0 ? 'bg-amber-100 text-amber-800' : i === 1 ? 'bg-slate-100 text-slate-700' : i === 2 ? 'bg-orange-100 text-orange-800' : 'bg-blue-50 text-blue-700';
+          box.innerHTML = wins.map(function (m, i) {
+            var medal = i === 0 ? 'bg-emerald-100 text-emerald-800' : i === 1 ? 'bg-slate-100 text-slate-700' : i === 2 ? 'bg-orange-100 text-orange-800' : 'bg-blue-50 text-blue-700';
             return '<div class="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white p-3.5 shadow-sm hover:shadow-md hover:border-blue-200 transition-all">' +
-              '<span class="h-9 w-9 rounded-xl grid place-items-center font-display text-[12px] font-bold ' + medal + '">' + m.position + '</span>' +
+              '<span class="h-9 w-9 rounded-xl grid place-items-center font-display text-[12px] font-bold ' + medal + '">' + m.winPosition + '</span>' +
               avatar(m) +
               '<div class="min-w-0 flex-1"><p class="text-[13px] font-bold truncate">' + esc(displayName(m)) + '</p>' +
-              '<p class="text-[11px] text-slate-400 truncate">' + esc(m.memberNumber || '-') + ' &middot; ' + m.wins + ' menang</p></div>' +
-              '<div class="text-right shrink-0"><p class="font-display text-[18px] font-bold text-blue-700">' + PBUI.fmtNum(m.currentPoints) + '</p>' +
-              '<div class="mt-0.5">' + rankBadge(m.rank) + '</div></div>' +
+              '<p class="text-[11px] text-slate-400 truncate">' + esc(m.memberNumber || '-') + ' &middot; ' + m.wins + 'M / ' + m.losses + 'K</p></div>' +
+              '<div class="text-right shrink-0"><p class="font-display text-[18px] font-bold text-emerald-700">' + m.wins + '</p>' +
+              '<p class="text-[10px] font-bold text-slate-400">menang</p></div>' +
               '</div>';
           }).join('');
         }).catch(function (e) {
@@ -530,5 +494,6 @@
       loadGalleries();
     })();
   </script>
+  <script src="assets/whatsapp-fab.js"></script>
 </body>
 </html>

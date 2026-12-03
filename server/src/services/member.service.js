@@ -1,25 +1,17 @@
 // ============================================================
-// Service anggota — data member, poin, statistik
+// Service anggota — data member, statistik
 // ============================================================
 const bcrypt = require('bcrypt');
 
 const prisma = require('../config/prisma');
 const ApiError = require('../utils/ApiError');
-const { resolveRank } = require('../utils/rank');
 const { writeAudit } = require('../utils/audit');
 const { generateMemberNumber } = require('../utils/memberNumber');
 const { saveImage, removeImage } = require('../lib/storage');
-const pointsService = require('./points.service');
-
-async function getRankSettings() {
-  return prisma.rankSetting.findMany({
-    where: { isActive: true },
-    orderBy: { order: 'asc' },
-  });
-}
+const { winnerSideOf } = require('../utils/matchRecord');
 
 /** Bentuk aman untuk daftar/detail member (tanpa hash, tanpa internal) */
-function toMemberItem(profile, ranks) {
+function toMemberItem(profile) {
   const u = profile.user;
   return {
     id: u.id,
@@ -34,14 +26,11 @@ function toMemberItem(profile, ranks) {
     dateJoined: profile.dateJoined,
     birthDate: u.birthDate,
     gender: u.gender,
-    initialPoints: profile.initialPoints,
-    currentPoints: profile.currentPoints,
-    rank: resolveRank(profile.currentPoints, ranks),
     createdAt: u.createdAt,
   };
 }
 
-/** Statistik pertandingan seorang anggota (dihitung dari ledger) */
+/** Statistik pertandingan seorang anggota */
 async function computeStats(userId) {
   const parts = await prisma.matchParticipant.findMany({
     where: { memberId: userId, match: { status: 'COMPLETED' } },
@@ -62,10 +51,13 @@ async function computeStats(userId) {
 
   let wins = 0;
   let losses = 0;
+  let totalScore = 0;
   const form = [];
   for (const p of parts) {
     const m = p.match;
-    const winner = pointsService.winnerSideOf(m);
+    const myScore = p.team === 'A' ? m.teamAScore : m.teamBScore;
+    totalScore += myScore == null ? 0 : myScore;
+    const winner = winnerSideOf(m);
     if (!winner) continue; // skor belum ada / tidak valid
     const isWin = p.team === winner;
     if (isWin) wins++;
@@ -74,6 +66,7 @@ async function computeStats(userId) {
       matchId: m.id,
       title: m.title,
       win: isWin,
+      score: myScore == null ? 0 : myScore,
       playedAt: m.completedAt || m.scheduledAt || m.createdAt,
     });
   }
@@ -96,34 +89,22 @@ async function computeStats(userId) {
     }
   }
 
-  // Akumulasi poin dari hasil match (hanya yang masih aktif)
-  const [sumWin, sumLoss] = await Promise.all([
-    prisma.pointTransaction.aggregate({
-      where: { memberId: userId, type: 'MATCH_WIN', isReversed: false, reversesId: null },
-      _sum: { delta: true },
-    }),
-    prisma.pointTransaction.aggregate({
-      where: { memberId: userId, type: 'MATCH_LOSS', isReversed: false, reversesId: null },
-      _sum: { delta: true },
-    }),
-  ]);
-
   return {
     totalMatches: total,
+    matchesPlayed: total,
     wins,
     losses,
+    totalScore,
     winRate: total ? Math.round((wins / total) * 1000) / 10 : 0,
     recentForm: form.slice(0, 10).map((f) => (f.win ? 'W' : 'L')),
     currentStreak: streakType ? { type: streakType, count: streakCount } : null,
-    pointsFromWins: sumWin._sum.delta ?? 0,
-    pointsFromLosses: sumLoss._sum.delta ?? 0,
   };
 }
 
 // ---------- Daftar anggota (admin) ----------
 
 async function list(query) {
-  const { page, limit, search, rank, status } = query;
+  const { page, limit, search, status } = query;
 
   const or = search
     ? [
@@ -144,30 +125,21 @@ async function list(query) {
     orderBy: { createdAt: 'asc' },
   });
 
-  const ranks = await getRankSettings();
-  let items = rows
+  const items = rows
     .filter((u) => u.profile)
     .map((u) => {
       const p = u.profile;
       p.user = u;
-      return toMemberItem(p, ranks);
-    });
-
-  // Urut: poin tertinggi dulu, tie-break nomor anggota (konsisten)
-  items.sort(
-    (a, b) => b.currentPoints - a.currentPoints || a.memberNumber.localeCompare(b.memberNumber)
-  );
-
-  // Filter rank dilakukan setelah resolusi rank (poin → rentang)
-  if (rank === 'NONE') items = items.filter((i) => !i.rank);
-  else if (rank) items = items.filter((i) => i.rank && i.rank.name === rank);
+      return toMemberItem(p);
+    })
+    .sort((a, b) => a.memberNumber.localeCompare(b.memberNumber));
 
   const total = items.length;
   const start = (page - 1) * limit;
-  items = items.slice(start, start + limit);
+  const pageItems = items.slice(start, start + limit);
 
   return {
-    items,
+    items: pageItems,
     pagination: {
       page,
       limit,
@@ -187,32 +159,11 @@ async function detail(userId) {
   if (!user || user.role !== 'MEMBER') throw ApiError.notFound('Anggota tidak ditemukan');
   if (!user.profile) throw ApiError.notFound('Profil anggota tidak ditemukan');
 
-  const [ranks, txs, stats] = await Promise.all([
-    getRankSettings(),
-    prisma.pointTransaction.findMany({
-      where: { memberId: userId },
-      orderBy: { createdAt: 'desc' },
-      take: 20,
-      include: { match: { select: { id: true, title: true } } },
-    }),
-    computeStats(userId),
-  ]);
+  const stats = await computeStats(userId);
 
   return {
-    member: toMemberItem({ ...user.profile, user }, ranks),
+    member: toMemberItem({ ...user.profile, user }),
     stats,
-    transactions: txs.map((t) => ({
-      id: t.id,
-      type: t.type,
-      pointsBefore: t.pointsBefore,
-      delta: t.delta,
-      pointsAfter: t.pointsAfter,
-      reason: t.reason,
-      isReversed: t.isReversed,
-      reversesId: t.reversesId,
-      match: t.match,
-      createdAt: t.createdAt,
-    })),
   };
 }
 
@@ -229,7 +180,6 @@ async function create(input, actor) {
   if (existing) throw ApiError.conflict('Email sudah terdaftar');
 
   const passwordHash = await bcrypt.hash(input.password, 10);
-  const initialPoints = input.initialPoints || 0;
 
   const created = await prisma.$transaction(
     async (tx) => {
@@ -251,25 +201,8 @@ async function create(input, actor) {
           userId: user.id,
           memberNumber,
           ...profileDataFrom(input),
-          initialPoints,
-          currentPoints: initialPoints,
         },
       });
-
-      // Ledger poin awal bila admin memberi poin > 0
-      if (initialPoints > 0) {
-        await tx.pointTransaction.create({
-          data: {
-            memberId: user.id,
-            type: 'INITIAL',
-            pointsBefore: 0,
-            delta: initialPoints,
-            pointsAfter: initialPoints,
-            reason: 'Poin awal saat pembuatan akun oleh admin',
-            createdBy: actor.id,
-          },
-        });
-      }
 
       await writeAudit(tx, {
         adminId: actor.id,
@@ -280,7 +213,6 @@ async function create(input, actor) {
           fullName: user.fullName,
           email: user.email,
           memberNumber,
-          initialPoints,
         },
         note: 'Anggota dibuat oleh admin',
       });
@@ -294,7 +226,7 @@ async function create(input, actor) {
     where: { id: created.user.id },
     include: { profile: true },
   });
-  return toMemberItem({ ...full.profile, user: full }, await getRankSettings());
+  return toMemberItem({ ...full.profile, user: full });
 }
 
 // ---------- Update anggota (admin) ----------
@@ -353,49 +285,7 @@ async function update(userId, input, actor) {
     where: { id: userId },
     include: { profile: true },
   });
-  return toMemberItem({ ...full.profile, user: full }, await getRankSettings());
-}
-
-// ---------- Penyesuaian poin manual (admin) ----------
-
-async function adjustPoints(userId, { delta, reason }, actor) {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    include: { profile: true },
-  });
-  if (!user || user.role !== 'MEMBER') throw ApiError.notFound('Anggota tidak ditemukan');
-  if (!user.profile) throw ApiError.notFound('Profil anggota tidak ditemukan');
-
-  const txRow = await prisma.$transaction(
-    async (tx) => {
-      const row = await pointsService.writeTx(tx, {
-        memberId: userId,
-        type: 'ADJUSTMENT',
-        delta,
-        reason,
-        createdBy: actor.id,
-      });
-      await writeAudit(tx, {
-        adminId: actor.id,
-        action: 'POINT_ADJUST',
-        entity: 'MemberProfile',
-        entityId: user.profile.id,
-        before: { currentPoints: row.pointsBefore },
-        after: { currentPoints: row.pointsAfter },
-        note: reason,
-      });
-      return row;
-    },
-    { timeout: 10000 }
-  );
-
-  return {
-    transactionId: txRow.id,
-    before: txRow.pointsBefore,
-    delta: txRow.delta,
-    after: txRow.pointsAfter,
-    rank: resolveRank(txRow.pointsAfter, await getRankSettings()),
-  };
+  return toMemberItem({ ...full.profile, user: full });
 }
 
 // ---------- Profil sendiri ----------
@@ -407,26 +297,7 @@ async function getMyStats(userId) {
   });
   if (!user || !user.profile) throw ApiError.notFound('Profil anggota tidak ditemukan');
 
-  const monthStart = new Date();
-  monthStart.setDate(1);
-  monthStart.setHours(0, 0, 0, 0);
-
-  const [stats, ranks, monthAgg, recentTxs] = await Promise.all([
-    computeStats(userId),
-    getRankSettings(),
-    // Net perubahan poin bulan berjalan (semua tipe, termasuk reversal koreksi)
-    prisma.pointTransaction.aggregate({
-      where: { memberId: userId, createdAt: { gte: monthStart } },
-      _sum: { delta: true },
-    }),
-    // 12 transaksi terakhir → deret tren untuk chart
-    prisma.pointTransaction.findMany({
-      where: { memberId: userId },
-      orderBy: { createdAt: 'desc' },
-      take: 12,
-      select: { createdAt: true, delta: true, pointsAfter: true, type: true },
-    }),
-  ]);
+  const stats = await computeStats(userId);
 
   return {
     id: user.id,
@@ -435,15 +306,6 @@ async function getMyStats(userId) {
     memberNumber: user.profile.memberNumber,
     photoUrl: user.profile.photoUrl,
     gender: user.gender,
-    currentPoints: user.profile.currentPoints,
-    rank: resolveRank(user.profile.currentPoints, ranks),
-    pointsThisMonth: monthAgg._sum.delta ?? 0,
-    trend: recentTxs.reverse().map((t) => ({
-      createdAt: t.createdAt,
-      delta: t.delta,
-      pointsAfter: t.pointsAfter,
-      type: t.type,
-    })),
     ...stats,
   };
 }
@@ -489,7 +351,7 @@ async function updateMyProfile(userId, input) {
     where: { id: userId },
     include: { profile: true },
   });
-  return toMemberItem({ ...full.profile, user: full }, await getRankSettings());
+  return toMemberItem({ ...full.profile, user: full });
 }
 
 /** Ganti foto profil sendiri (upload gambar) — file lama dibersihkan */
@@ -540,11 +402,9 @@ module.exports = {
   detail,
   create,
   update,
-  adjustPoints,
   getMyStats,
   updateMyProfile,
   changeMyPhoto,
-  getRankSettings,
   computeStats,
   toMemberItem,
 };

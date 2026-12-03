@@ -65,9 +65,18 @@ const historyQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
+const resetMatchesSchema = z.object({
+  confirm: z
+    .string()
+    .trim()
+    .refine((v) => v === 'RESET', { message: 'Ketik RESET untuk konfirmasi' }),
+  reason: z.string().trim().max(500).optional(),
+});
+
 module.exports = {
   createMatchSchema,
   correctMatchSchema,
   listQuerySchema,
   historyQuerySchema,
+  resetMatchesSchema,
 };

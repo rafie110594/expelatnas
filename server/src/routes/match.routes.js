@@ -13,6 +13,7 @@ const {
   correctMatchSchema,
   listQuerySchema,
   historyQuerySchema,
+  resetMatchesSchema,
 } = require('../validators/match.validator');
 
 const adminOnly = [requireAuth, requireRole('ADMIN')];
@@ -23,13 +24,16 @@ router.get('/me', requireAuth, validate(historyQuerySchema, 'query'), controller
 // GET /api/matches — daftar semua pertandingan (admin)
 router.get('/', ...adminOnly, validate(listQuerySchema, 'query'), controller.list);
 
-// POST /api/matches — catat pertandingan + poin atomik (admin)
+// POST /api/matches — catat pertandingan (admin)
 router.post('/', ...adminOnly, validate(createMatchSchema), controller.create);
 
-// GET /api/matches/:id — detail + ledger poin (admin)
+// DELETE /api/matches — reset semua skor (admin, wajib konfirmasi)
+router.delete('/', ...adminOnly, validate(resetMatchesSchema), controller.resetAll);
+
+// GET /api/matches/:id — detail pertandingan (admin)
 router.get('/:id', ...adminOnly, controller.detail);
 
-// PATCH /api/matches/:id/correct — koreksi skor (reversal + recompute)
+// PATCH /api/matches/:id/correct — koreksi skor (rekor dihitung ulang)
 router.patch('/:id/correct', ...adminOnly, validate(correctMatchSchema), controller.correct);
 
 module.exports = router;

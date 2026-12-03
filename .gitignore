@@ -12,5 +12,8 @@ node_modules/
 # Upload backend
 server/uploads/
 
+# Backup database
+backups/
+
 # Log
 *.log
